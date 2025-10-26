@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=development
+      - DATABASE_URL=sqlite:///pathpilot.db
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - JOB_TRENDS_PROVIDER=mock
+      - LOG_LEVEL=INFO
+    volumes:
+      - .:/app
+      - ./data:/app/data
+    command: >
+      sh -c "python -m flask run --host=0.0.0.0 --port=8000"
+    depends_on:
+      - redis
+    networks:
+      - pathpilot-network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - pathpilot-network
+
+  # Development service with hot reload
+  dev:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - DATABASE_URL=sqlite:///pathpilot.db
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - JOB_TRENDS_PROVIDER=mock
+      - LOG_LEVEL=DEBUG
+      - FLASK_DEBUG=1
+    volumes:
+      - .:/app
+      - ./data:/app/data
+    command: >
+      sh -c "python -m flask run --host=0.0.0.0 --port=5000 --debug"
+    depends_on:
+      - redis
+    networks:
+      - pathpilot-network
+
+  # Production service
+  prod:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=sqlite:///pathpilot.db
+      - SECRET_KEY=${SECRET_KEY}
+      - JOB_TRENDS_PROVIDER=${JOB_TRENDS_PROVIDER:-mock}
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    command: >
+      sh -c "gunicorn --bind 0.0.0.0:8000 --workers 4 --timeout 120 src.wsgi:app"
+    depends_on:
+      - redis
+    networks:
+      - pathpilot-network
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+
+networks:
+  pathpilot-network:
+    driver: bridge

@@ -1,0 +1,11 @@
+id,username,email,academic_background,experience_level,interests
+1,john_doe,john.doe@example.com,Computer Science Bachelor's Degree,intermediate,"python,machine learning,data science"
+2,jane_smith,jane.smith@example.com,Business Administration Master's,beginner,"marketing,communication,analytics"
+3,mike_johnson,mike.johnson@example.com,Engineering Degree,advanced,"software development,devops,cloud computing"
+4,sarah_wilson,sarah.wilson@example.com,Design School Graduate,intermediate,"ux design,user research,creativity"
+5,alex_brown,alex.brown@example.com,Statistics Major,expert,"data analysis,machine learning,statistics"
+6,emma_davis,emma.davis@example.com,Psychology Degree,beginner,"research,analysis,communication"
+7,chris_miller,chris.miller@example.com,Information Technology,advanced,"cybersecurity,network security,penetration testing"
+8,lisa_garcia,lisa.garcia@example.com,Marketing Degree,intermediate,"digital marketing,content strategy,analytics"
+9,david_lee,david.lee@example.com,Computer Engineering,expert,"ai,ml,deep learning"
+10,anna_taylor,anna.taylor@example.com,Art and Design,beginner,"design thinking,creativity,user experience"

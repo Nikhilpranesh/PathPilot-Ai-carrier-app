@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}About PathPilot - Career Guidance Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary mb-3">
+                <i class="fas fa-compass me-3"></i>About PathPilot
+            </h1>
+            <p class="lead text-muted">
+                Your intelligent career guidance platform powered by machine learning and real-time job market insights
+            </p>
+        </div>
+
+        <div class="card border-0 shadow mb-5">
+            <div class="card-body p-5">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h2 class="text-primary mb-4">Our Mission</h2>
+                        <p class="mb-4">
+                            At PathPilot, we believe everyone deserves a fulfilling career that aligns with their
+                            skills,
+                            interests, and aspirations. Our mission is to democratize career guidance by making
+                            personalized, data-driven career recommendations accessible to everyone.
+                        </p>
+                        <p class="mb-4">
+                            We combine cutting-edge machine learning algorithms with real-time job market data to
+                            provide accurate, relevant career recommendations that evolve with the changing job
+                            landscape.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-3"
+                            style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-bullseye fa-3x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-3"
+                            style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-brain fa-2x"></i>
+                        </div>
+                        <h5 class="card-title">AI-Powered Insights</h5>
+                        <p class="card-text text-muted">Advanced machine learning algorithms analyze your profile to
+                            provide personalized career recommendations.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon bg-success text-white rounded-circle mx-auto mb-3"
+                            style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-chart-line fa-2x"></i>
+                        </div>
+                        <h5 class="card-title">Real-Time Market Data</h5>
+                        <p class="card-text text-muted">Stay informed with up-to-date job market trends, salary
+                            information, and career growth projections.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon bg-info text-white rounded-circle mx-auto mb-3"
+                            style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-graduation-cap fa-2x"></i>
+                        </div>
+                        <h5 class="card-title">Learning Resources</h5>
+                        <p class="card-text text-muted">Access curated learning materials to bridge skill gaps and
+                            advance your career.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow mb-5">
+            <div class="card-body p-5">
+                <h2 class="text-primary mb-4 text-center">How PathPilot Works</h2>
+                <div class="row g-4">
+                    <div class="col-md-3 text-center">
+                        <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            1
+                        </div>
+                        <h5>Assess Your Profile</h5>
+                        <p class="text-muted">Complete our comprehensive assessment of your skills, interests, and
+                            background.</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            2
+                        </div>
+                        <h5>Get Recommendations</h5>
+                        <p class="text-muted">Receive personalized career matches based on your unique profile.</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            3
+                        </div>
+                        <h5>Identify Skill Gaps</h5>
+                        <p class="text-muted">Discover what skills you need to develop for your target careers.</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            4
+                        </div>
+                        <h5>Access Resources</h5>
+                        <p class="text-muted">Find learning resources to help you acquire the necessary skills.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center bg-primary bg-opacity-10 rounded-3 p-5">
+            <h2 class="mb-3">Ready to Discover Your Career Path?</h2>
+            <p class="lead text-muted mb-4">
+                Join thousands of students and professionals who have found their ideal career direction with PathPilot.
+            </p>
+            <a href="{{ url_for('web.assessment') }}" class="btn btn-primary btn-lg px-5 py-3">
+                <i class="fas fa-rocket me-2"></i>Start Your Journey Today
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .feature-icon {
+        color: var(--primary-color);
+    }
+
+    .team-avatar {
+        color: var(--primary-color);
+    }
+
+    .stat-item h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-item p {
+        color: var(--secondary-color);
+        font-weight: 500;
+    }
+
+    .card {
+        border-radius: 15px;
+    }
+
+    .team-member {
+        padding: 1rem;
+    }
+
+    .team-member h6 {
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+</style>
+{% endblock %}

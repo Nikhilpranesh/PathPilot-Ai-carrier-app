@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block title %}Career Recommendations - PathPilot{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-primary">
+                <i class="fas fa-chart-line me-3"></i>Your Career Recommendations
+            </h1>
+            <p class="lead text-muted">
+                Based on your skills, interests, and background, here are your personalized career matches from
+                PathPilot
+            </p>
+        </div>
+
+        <!-- User Input Summary -->
+        <div class="card border-0 shadow mb-5">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    <i class="fas fa-user me-2"></i>Assessment Summary
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Skills</h6>
+                        <div class="mb-3">
+                            {% for skill in user_data.skills %}
+                            <span class="badge bg-primary me-2 mb-2">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <h6 class="text-primary">Interests</h6>
+                        <div class="mb-3">
+                            {% for interest in user_data.interests %}
+                            <span class="badge bg-info me-2 mb-2">{{ interest }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Academic Background</h6>
+                        <p class="mb-3">{{ user_data.academic_background or 'Not specified' }}</p>
+
+                        <h6 class="text-primary">Experience Level</h6>
+                        <p class="mb-0">{{ user_data.experience_level|title }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Recommendations -->
+        <div class="recommendations-container">
+            {% for recommendation in recommendations %}
+            <div class="card border-0 shadow mb-4 recommendation-card">
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center mb-3">
+                                <h3 class="text-primary mb-0 me-3">{{ recommendation.career_title }}</h3>
+                                <div class="overall-score">
+                                    <span class="badge bg-success fs-6">
+                                        {{ "%.1f"|format((recommendation.match_score if recommendation.match_score is
+                                        defined else recommendation.overall_score) * 100) }}% Match
+                                    </span>
+                                </div>
+                            </div>
+
+                            <p class="text-muted mb-3">{{ recommendation.career_description }}</p>
+
+                            <!-- Matching Skills -->
+                            <div class="mb-3">
+                                <h6 class="text-success"><i class="fas fa-check-circle me-2"></i>Your Matching Skills
+                                </h6>
+                                {% if recommendation.matching_skills %}
+                                {% for skill in recommendation.matching_skills %}
+                                <span class="badge bg-success me-2 mb-2">{{ skill }}</span>
+                                {% endfor %}
+                                {% else %}
+                                <span class="text-muted">Based on your profile</span>
+                                {% endif %}
+                            </div>
+
+                            <!-- Skills Analysis -->
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <h6 class="text-success">
+                                        <i class="fas fa-check-circle me-1"></i>Matching Skills
+                                    </h6>
+                                    <div class="mb-2">
+                                        {% for skill in recommendation.matching_skills %}
+                                        <span class="badge bg-success me-1 mb-1">{{ skill }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-warning">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>Skills to Develop
+                                    </h6>
+                                    <div class="mb-2">
+                                        {% for skill in recommendation.missing_skills %}
+                                        <span class="badge bg-warning me-1 mb-1">{{ skill }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <!-- Market Information -->
+                            <div class="market-info mb-3">
+                                <h6 class="text-primary">Market Status</h6>
+                                <p class="mb-2">
+                                    <strong>Demand:</strong>
+                                    <span
+                                        class="badge bg-{{ 'success' if recommendation.market_demand == 'High' else 'warning' if recommendation.market_demand == 'Medium' else 'secondary' }}">
+                                        {{ recommendation.market_demand }}
+                                    </span>
+                                </p>
+                                {% if recommendation.salary_range %}
+                                <p class="mb-2">
+                                    <strong>Salary Range:</strong><br>
+                                    <span class="text-success">{{ recommendation.salary_range }}</span>
+                                </p>
+                                {% endif %}
+                                {% if recommendation.growth_potential %}
+                                <p class="mb-0">
+                                    <strong>Growth Potential:</strong><br>
+                                    <span class="text-info">{{ recommendation.growth_potential }}</span>
+                                </p>
+                                {% endif %}
+                            </div>
+
+                            <!-- Learning Resources -->
+                            {% if recommendation.learning_resources %}
+                            <div class="learning-resources">
+                                <h6 class="text-primary">Learning Resources</h6>
+                                <div class="list-group list-group-flush">
+                                    {% for resource in recommendation.learning_resources[:3] %}
+                                    <a href="{{ resource.url }}" target="_blank"
+                                        class="list-group-item list-group-item-action p-2">
+                                        <small class="text-muted">{{ resource.title }}</small>
+                                    </a>
+                                    {% endfor %}
+                                </div>
+                                {% if recommendation.learning_resources|length > 3 %}
+                                <small class="text-muted">+{{ recommendation.learning_resources|length - 3 }} more
+                                    resources</small>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('web.career_detail', career_id=recommendation.career_id) }}"
+                            class="btn btn-outline-primary me-2">
+                            <i class="fas fa-info-circle me-1"></i>Learn More
+                        </a>
+                        <a href="{{ url_for('web.resources') }}?skill={{ recommendation.missing_skills|first if recommendation.missing_skills else '' }}"
+                            class="btn btn-outline-success">
+                            <i class="fas fa-graduation-cap me-1"></i>Find Learning Resources
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- No Recommendations Message -->
+        {% if not recommendations %}
+        <div class="text-center py-5">
+            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+            <h4 class="text-muted">No recommendations found</h4>
+            <p class="text-muted">Try adjusting your skills or interests to get better matches.</p>
+            <a href="{{ url_for('web.assessment') }}" class="btn btn-primary">
+                <i class="fas fa-redo me-2"></i>Retake Assessment
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Action Buttons -->
+        {% if recommendations %}
+        <div class="text-center mt-5">
+            <a href="{{ url_for('web.assessment') }}" class="btn btn-outline-primary me-3">
+                <i class="fas fa-redo me-2"></i>Retake Assessment
+            </a>
+            <a href="{{ url_for('web.careers') }}" class="btn btn-outline-secondary me-3">
+                <i class="fas fa-briefcase me-2"></i>Browse All Careers
+            </a>
+            <a href="{{ url_for('web.resources') }}" class="btn btn-outline-success">
+                <i class="fas fa-graduation-cap me-2"></i>Explore Learning Resources
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .recommendation-card {
+        border-radius: 15px;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .recommendation-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .overall-score .badge {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .progress {
+        border-radius: 10px;
+    }
+
+    .progress-bar {
+        border-radius: 10px;
+    }
+
+    .market-info {
+        background-color: #f8f9fa;
+        padding: 1rem;
+        border-radius: 10px;
+    }
+
+    .learning-resources {
+        background-color: #f8f9fa;
+        padding: 1rem;
+        border-radius: 10px;
+    }
+
+    .list-group-item {
+        border: none;
+        background: transparent;
+        font-size: 0.85rem;
+    }
+
+    .list-group-item:hover {
+        background-color: #e9ecef;
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.6rem;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add smooth scrolling to anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Add animation to recommendation cards
+    document.addEventListener('DOMContentLoaded', function () {
+        const cards = document.querySelectorAll('.recommendation-card');
+        cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.5s ease-in-out';
+
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100);
+            }, index * 200);
+        });
+    });
+</script>
+{% endblock %}

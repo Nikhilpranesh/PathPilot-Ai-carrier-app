@@ -1,0 +1,124 @@
+{
+  "resources": [
+    {
+      "id": "python_basics",
+      "title": "Python for Beginners",
+      "description": "Learn Python programming fundamentals with hands-on exercises",
+      "url": "https://www.python.org/doc/tutorial/",
+      "resource_type": "tutorial",
+      "difficulty_level": "beginner",
+      "duration": "2-4 weeks",
+      "cost": "free",
+      "tags": ["python", "programming", "beginner"],
+      "provider": "Python.org"
+    },
+    {
+      "id": "ml_fundamentals",
+      "title": "Machine Learning Course",
+      "description": "Comprehensive introduction to machine learning concepts and algorithms",
+      "url": "https://www.coursera.org/learn/machine-learning",
+      "resource_type": "course",
+      "difficulty_level": "intermediate",
+      "duration": "8-12 weeks",
+      "cost": "freemium",
+      "tags": ["machine learning", "ai", "data science"],
+      "provider": "Coursera"
+    },
+    {
+      "id": "data_analysis",
+      "title": "Data Analysis with Python",
+      "description": "Learn pandas, numpy, and matplotlib for data analysis",
+      "url": "https://www.datacamp.com/courses/intro-to-python-for-data-science",
+      "resource_type": "course",
+      "difficulty_level": "beginner",
+      "duration": "4-6 weeks",
+      "cost": "freemium",
+      "tags": ["python", "pandas", "data analysis"],
+      "provider": "DataCamp"
+    },
+    {
+      "id": "sql_fundamentals",
+      "title": "SQL Fundamentals",
+      "description": "Master SQL for database querying and management",
+      "url": "https://www.w3schools.com/sql/",
+      "resource_type": "tutorial",
+      "difficulty_level": "beginner",
+      "duration": "1-2 weeks",
+      "cost": "free",
+      "tags": ["sql", "database", "beginner"],
+      "provider": "W3Schools"
+    },
+    {
+      "id": "statistics_ds",
+      "title": "Statistics for Data Science",
+      "description": "Essential statistical concepts for data analysis and machine learning",
+      "url": "https://www.khanacademy.org/math/statistics-probability",
+      "resource_type": "course",
+      "difficulty_level": "intermediate",
+      "duration": "6-8 weeks",
+      "cost": "free",
+      "tags": ["statistics", "data science", "mathematics"],
+      "provider": "Khan Academy"
+    },
+    {
+      "id": "aws_cloud",
+      "title": "AWS Cloud Practitioner",
+      "description": "Learn AWS fundamentals and cloud computing concepts",
+      "url": "https://aws.amazon.com/training/",
+      "resource_type": "course",
+      "difficulty_level": "beginner",
+      "duration": "4-6 weeks",
+      "cost": "paid",
+      "tags": ["aws", "cloud computing", "beginner"],
+      "provider": "Amazon Web Services"
+    },
+    {
+      "id": "docker_tutorial",
+      "title": "Docker Tutorial",
+      "description": "Containerization fundamentals with Docker",
+      "url": "https://docs.docker.com/get-started/",
+      "resource_type": "tutorial",
+      "difficulty_level": "intermediate",
+      "duration": "2-3 weeks",
+      "cost": "free",
+      "tags": ["docker", "containerization", "devops"],
+      "provider": "Docker Inc."
+    },
+    {
+      "id": "git_github",
+      "title": "Git and GitHub",
+      "description": "Version control with Git and collaboration on GitHub",
+      "url": "https://guides.github.com/",
+      "resource_type": "tutorial",
+      "difficulty_level": "beginner",
+      "duration": "1-2 weeks",
+      "cost": "free",
+      "tags": ["git", "github", "version control"],
+      "provider": "GitHub"
+    },
+    {
+      "id": "ux_design",
+      "title": "UX Design Principles",
+      "description": "User experience design fundamentals and best practices",
+      "url": "https://www.interaction-design.org/literature",
+      "resource_type": "course",
+      "difficulty_level": "beginner",
+      "duration": "6-8 weeks",
+      "cost": "freemium",
+      "tags": ["ux design", "user experience", "design thinking"],
+      "provider": "Interaction Design Foundation"
+    },
+    {
+      "id": "cybersecurity_basics",
+      "title": "Cybersecurity Basics",
+      "description": "Introduction to cybersecurity concepts and practices",
+      "url": "https://www.cybrary.it/",
+      "resource_type": "course",
+      "difficulty_level": "beginner",
+      "duration": "4-6 weeks",
+      "cost": "freemium",
+      "tags": ["cybersecurity", "security", "beginner"],
+      "provider": "Cybrary"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - AI-Powered Career Path Advisor{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-primary">Contact Us</h1>
+            <p class="lead text-muted">Have questions or feedback? We'd love to hear from you!</p>
+        </div>
+
+        <div class="row">
+            <!-- Contact Form -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        <h4 class="text-primary mb-4">Send us a Message</h4>
+                        <form id="contactForm" method="POST">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject *</label>
+                                <select class="form-select" id="subject" name="subject" required>
+                                    <option value="">Choose a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="technical">Technical Support</option>
+                                    <option value="feedback">Feedback & Suggestions</option>
+                                    <option value="partnership">Partnership Opportunities</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                                    <label class="form-check-label" for="newsletter">
+                                        Subscribe to our newsletter for career insights and updates
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow h-100">
+                    <div class="card-body p-4">
+                        <h4 class="text-primary mb-4">Get in Touch</h4>
+
+                        <div class="contact-item mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-envelope text-primary me-3"></i>
+                                <h6 class="mb-0">Email</h6>
+                            </div>
+                            <p class="text-muted mb-0">support@careeradvisor.com</p>
+                        </div>
+
+                        <div class="contact-item mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-phone text-primary me-3"></i>
+                                <h6 class="mb-0">Phone</h6>
+                            </div>
+                            <p class="text-muted mb-0">+1 (555) 123-4567</p>
+                        </div>
+
+                        <div class="contact-item mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-clock text-primary me-3"></i>
+                                <h6 class="mb-0">Business Hours</h6>
+                            </div>
+                            <p class="text-muted mb-0">Mon-Fri: 9:00 AM - 6:00 PM EST</p>
+                        </div>
+
+                        <div class="contact-item mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-map-marker-alt text-primary me-3"></i>
+                                <h6 class="mb-0">Address</h6>
+                            </div>
+                            <p class="text-muted mb-0">123 Innovation Drive<br>Tech City, TC 12345</p>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h6 class="text-primary mb-3">Follow Us</h6>
+                        <div class="social-links">
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        <h4 class="text-primary mb-4">Frequently Asked Questions</h4>
+
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item border-0 mb-3">
+                                <h2 class="accordion-header" id="faq1">
+                                    <button class="accordion-button collapsed bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                        How accurate are the career recommendations?
+                                    </button>
+                                </h2>
+                                <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Our AI system analyzes multiple factors including your skills, interests, and current market trends to provide personalized recommendations. The accuracy improves as you provide more detailed information about your background and preferences.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item border-0 mb-3">
+                                <h2 class="accordion-header" id="faq2">
+                                    <button class="accordion-button collapsed bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                        Is my personal information secure?
+                                    </button>
+                                </h2>
+                                <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes, we take data security seriously. All personal information is encrypted and stored securely. We never share your data with third parties without your explicit consent.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item border-0 mb-3">
+                                <h2 class="accordion-header" id="faq3">
+                                    <button class="accordion-button collapsed bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                        Can I update my assessment later?
+                                    </button>
+                                </h2>
+                                <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Absolutely! You can update your skills, interests, and background information at any time. This will help us provide more accurate and up-to-date career recommendations.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.contact-item {
+    transition: transform 0.2s ease;
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
+}
+
+.social-links a {
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    setupContactForm();
+    setupFormValidation();
+});
+
+function setupContactForm() {
+    const form = document.getElementById('contactForm');
+    if (form) {
+        form.addEventListener('submit', handleContactSubmission);
+    }
+}
+
+function handleContactSubmission(event) {
+    event.preventDefault();
+
+    if (!validateContactForm()) {
+        return;
+    }
+
+    const submitButton = event.target.querySelector('button[type="submit"]');
+    const originalText = submitButton.innerHTML;
+
+    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+    submitButton.disabled = true;
+
+    // Simulate form submission
+    setTimeout(() => {
+        showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
+        form.reset();
+        submitButton.innerHTML = originalText;
+        submitButton.disabled = false;
+    }, 2000);
+}
+
+function validateContactForm() {
+    const requiredFields = ['firstName', 'lastName', 'email', 'subject', 'message'];
+    let isValid = true;
+
+    requiredFields.forEach(fieldName => {
+        const field = document.getElementById(fieldName);
+        if (!field.value.trim()) {
+            showFieldError(field, 'This field is required');
+            isValid = false;
+        } else {
+            clearFieldError(field);
+        }
+    });
+
+    // Email validation
+    const emailField = document.getElementById('email');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (emailField.value && !emailRegex.test(emailField.value)) {
+        showFieldError(emailField, 'Please enter a valid email address');
+        isValid = false;
+    }
+
+    return isValid;
+}
+
+function setupFormValidation() {
+    const form = document.getElementById('contactForm');
+    if (form) {
+        const inputs = form.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('blur', () => validateField(input));
+            input.addEventListener('input', () => clearFieldError(input));
+        });
+    }
+}
+
+function validateField(field) {
+    if (field.hasAttribute('required') && !field.value.trim()) {
+        showFieldError(field, 'This field is required');
+        return false;
+    }
+    return true;
+}
+
+function showFieldError(field, message) {
+    clearFieldError(field);
+
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'invalid-feedback d-block';
+    errorDiv.textContent = message;
+
+    field.classList.add('is-invalid');
+    field.parentNode.appendChild(errorDiv);
+}
+
+function clearFieldError(field) {
+    field.classList.remove('is-invalid');
+    const errorDiv = field.parentNode.querySelector('.invalid-feedback');
+    if (errorDiv) {
+        errorDiv.remove();
+    }
+}
+
+function showNotification(message, type = 'info') {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'info'} alert-dismissible fade show position-fixed`;
+    alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+
+    document.body.appendChild(alertDiv);
+
+    setTimeout(() => {
+        if (alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 5000);
+}
+</script>
+{% endblock %}

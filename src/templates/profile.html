@@ -1,0 +1,528 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - AI-Powered Career Path Advisor{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <!-- Profile Header -->
+        <div class="profile-header mb-5">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center mb-3">
+                    <div class="profile-avatar">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user fa-3x text-primary"></i>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary mt-2" onclick="changeAvatar()">
+                            <i class="fas fa-camera me-1"></i>Change Photo
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <h1 class="display-6 fw-bold text-primary mb-2">{{ user.username }}</h1>
+                    <p class="lead text-muted mb-3">{{ user.email }}</p>
+                    <div class="profile-stats">
+                        <div class="stat-item me-4">
+                            <span class="stat-number">{{ assessment_count }}</span>
+                            <span class="stat-label">Assessments</span>
+                        </div>
+                        <div class="stat-item me-4">
+                            <span class="stat-number">{{ career_count }}</span>
+                            <span class="stat-label">Careers Explored</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ resource_count }}</span>
+                            <span class="stat-label">Resources Used</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Profile Information -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user-edit me-2"></i>Profile Information
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="profileForm">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="username" value="{{ user.username }}" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" value="{{ user.email }}" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label for="academicBackground" class="form-label">Academic Background</label>
+                                <textarea class="form-control" id="academicBackground" rows="3">{{ user.academic_background or '' }}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="experienceLevel" class="form-label">Experience Level</label>
+                                <select class="form-select" id="experienceLevel">
+                                    <option value="beginner" {{ 'selected' if user.experience_level == 'beginner' }}>Beginner</option>
+                                    <option value="intermediate" {{ 'selected' if user.experience_level == 'intermediate' }}>Intermediate</option>
+                                    <option value="advanced" {{ 'selected' if user.experience_level == 'advanced' }}>Advanced</option>
+                                    <option value="expert" {{ 'selected' if user.experience_level == 'expert' }}>Expert</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="interests" class="form-label">Interests</label>
+                                <input type="text" class="form-control" id="interests" value="{{ user.interests|join(', ') if user.interests else '' }}" placeholder="Enter interests separated by commas">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-bolt me-2"></i>Quick Actions
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('web.assessment') }}" class="btn btn-outline-success">
+                                <i class="fas fa-clipboard-check me-2"></i>Take New Assessment
+                            </a>
+                            <a href="{{ url_for('web.careers') }}" class="btn btn-outline-primary">
+                                <i class="fas fa-search me-2"></i>Explore Careers
+                            </a>
+                            <a href="{{ url_for('web.resources') }}" class="btn btn-outline-info">
+                                <i class="fas fa-graduation-cap me-2"></i>Learning Resources
+                            </a>
+                            <a href="{{ url_for('web.trends') }}" class="btn btn-outline-warning">
+                                <i class="fas fa-chart-line me-2"></i>Market Trends
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assessment History & Skills -->
+            <div class="col-lg-8">
+                <!-- Assessment History -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-history me-2"></i>Assessment History
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if assessments %}
+                        <div class="assessment-timeline">
+                            {% for assessment in assessments %}
+                            <div class="timeline-item mb-3">
+                                <div class="timeline-date text-muted small">{{ assessment.created_at | datetimeformat('%B %d, %Y') }}</div>
+                                <div class="timeline-content">
+                                    <h6 class="mb-1">Career Assessment #{{ assessment.id }}</h6>
+                                    <div class="skills-used mb-2">
+                                        <strong>Skills:</strong>
+                                        {% for skill in assessment.skills %}
+                                        <span class="badge bg-primary me-1">{{ skill }}</span>
+                                        {% endfor %}
+                                    </div>
+                                    {% if assessment.interests %}
+                                    <div class="interests-used mb-2">
+                                        <strong>Interests:</strong>
+                                        {% for interest in assessment.interests %}
+                                        <span class="badge bg-info me-1">{{ interest }}</span>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                    <a href="#" class="btn btn-sm btn-outline-primary" onclick="viewAssessmentResults({{ assessment.id }})">
+                                        <i class="fas fa-eye me-1"></i>View Results
+                                    </a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                            <h6 class="text-muted">No assessments yet</h6>
+                            <p class="text-muted">Take your first career assessment to get started!</p>
+                            <a href="{{ url_for('web.assessment') }}" class="btn btn-primary">
+                                <i class="fas fa-play me-2"></i>Start Assessment
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Skills Dashboard -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-tools me-2"></i>Skills Dashboard
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3">Technical Skills</h6>
+                                <div class="skills-progress">
+                                    {% for skill in technical_skills %}
+                                    <div class="skill-item mb-3">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span class="skill-name">{{ skill.name }}</span>
+                                            <span class="skill-level">{{ skill.level }}</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-primary" style="width: {{ skill.progress }}%"></div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3">Soft Skills</h6>
+                                <div class="skills-progress">
+                                    {% for skill in soft_skills %}
+                                    <div class="skill-item mb-3">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span class="skill-name">{{ skill.name }}</span>
+                                            <span class="skill-level">{{ skill.level }}</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-success" style="width: {{ skill.progress }}%"></div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card border-0 shadow">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-activity me-2"></i>Recent Activity
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-feed">
+                            {% for activity in recent_activities %}
+                            <div class="activity-item d-flex align-items-center mb-3">
+                                <div class="activity-icon me-3">
+                                    <i class="fas fa-{{ activity.icon }} text-{{ activity.color }}"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="mb-0">{{ activity.description }}</p>
+                                    <small class="text-muted">{{ activity.timestamp }}</small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% if not recent_activities %}
+                        <div class="text-center py-3">
+                            <p class="text-muted mb-0">No recent activity</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card border-0 shadow">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-cog me-2"></i>Account Settings
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3">Privacy Settings</h6>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="profileVisibility" checked>
+                                    <label class="form-check-label" for="profileVisibility">
+                                        Make profile visible to other users
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="assessmentSharing" checked>
+                                    <label class="form-check-label" for="assessmentSharing">
+                                        Share assessment results for research
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                    <label class="form-check-label" for="emailNotifications">
+                                        Receive email notifications
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3">Data Management</h6>
+                                <button class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="exportData()">
+                                    <i class="fas fa-download me-1"></i>Export Data
+                                </button>
+                                <button class="btn btn-outline-warning btn-sm me-2 mb-2" onclick="resetProfile()">
+                                    <i class="fas fa-undo me-1"></i>Reset Profile
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm mb-2" onclick="deleteAccount()">
+                                    <i class="fas fa-trash me-1"></i>Delete Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.profile-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.profile-avatar .avatar-placeholder {
+    width: 120px;
+    height: 120px;
+    background: #f8f9fa;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.profile-stats {
+    display: flex;
+    align-items: center;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.timeline-item {
+    border-left: 3px solid var(--primary-color);
+    padding-left: 1rem;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 0;
+    width: 13px;
+    height: 13px;
+    background: var(--primary-color);
+    border-radius: 50%;
+}
+
+.timeline-date {
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.skills-progress .skill-item {
+    margin-bottom: 1rem;
+}
+
+.skill-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.skill-level {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.activity-feed .activity-item {
+    padding: 0.5rem 0;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    background: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activity-content p {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+@media (max-width: 768px) {
+    .profile-header {
+        padding: 1.5rem;
+    }
+
+    .profile-stats {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stat-item {
+        margin-bottom: 1rem;
+        text-align: left;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    setupProfile();
+});
+
+function setupProfile() {
+    setupProfileForm();
+    setupSettings();
+    setupAnimations();
+}
+
+function setupProfileForm() {
+    const form = document.getElementById('profileForm');
+    if (form) {
+        form.addEventListener('submit', handleProfileUpdate);
+    }
+}
+
+function handleProfileUpdate(event) {
+    event.preventDefault();
+
+    const submitButton = event.target.querySelector('button[type="submit"]');
+    const originalText = submitButton.innerHTML;
+
+    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Updating...';
+    submitButton.disabled = true;
+
+    // Simulate form submission
+    setTimeout(() => {
+        showNotification('Profile updated successfully!', 'success');
+        submitButton.innerHTML = originalText;
+        submitButton.disabled = false;
+    }, 2000);
+}
+
+function setupSettings() {
+    // Handle privacy settings changes
+    document.getElementById('profileVisibility')?.addEventListener('change', function() {
+        updatePrivacySetting('profile_visibility', this.checked);
+    });
+
+    document.getElementById('assessmentSharing')?.addEventListener('change', function() {
+        updatePrivacySetting('assessment_sharing', this.checked);
+    });
+
+    document.getElementById('emailNotifications')?.addEventListener('change', function() {
+        updatePrivacySetting('email_notifications', this.checked);
+    });
+}
+
+function updatePrivacySetting(setting, value) {
+    // Simulate API call to update privacy settings
+    console.log(`Updating ${setting} to ${value}`);
+    showNotification('Privacy setting updated', 'info');
+}
+
+function setupAnimations() {
+    // Animate timeline items
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    timelineItems.forEach((item, index) => {
+        setTimeout(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateX(0)';
+        }, index * 100);
+    });
+
+    // Animate skill progress bars
+    const progressBars = document.querySelectorAll('.progress-bar');
+    progressBars.forEach((bar, index) => {
+        setTimeout(() => {
+            bar.style.width = bar.style.width;
+        }, index * 50);
+    });
+}
+
+function changeAvatar() {
+    // Implementation for changing avatar
+    alert('Avatar change feature coming soon!');
+}
+
+function viewAssessmentResults(assessmentId) {
+    // Implementation for viewing assessment results
+    alert(`Viewing results for assessment ${assessmentId}`);
+}
+
+function exportData() {
+    // Implementation for exporting user data
+    alert('Data export feature coming soon!');
+}
+
+function resetProfile() {
+    if (confirm('Are you sure you want to reset your profile? This action cannot be undone.')) {
+        // Implementation for resetting profile
+        alert('Profile reset feature coming soon!');
+    }
+}
+
+function deleteAccount() {
+    if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+        if (confirm('This will permanently delete all your data. Are you absolutely sure?')) {
+            // Implementation for deleting account
+            alert('Account deletion feature coming soon!');
+        }
+    }
+}
+
+function showNotification(message, type = 'info') {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'info'} alert-dismissible fade show position-fixed`;
+    alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+
+    document.body.appendChild(alertDiv);
+
+    setTimeout(() => {
+        if (alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 5000);
+}
+</script>
+{% endblock %}

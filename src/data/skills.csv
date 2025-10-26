@@ -1,0 +1,26 @@
+id,name,category,description
+1,python,programming,Python programming language
+2,java,programming,Java programming language
+3,javascript,programming,JavaScript programming language
+4,sql,database,Structured Query Language
+5,machine learning,ai,Machine learning algorithms and techniques
+6,data analysis,analytics,Data analysis and interpretation
+7,statistics,analytics,Statistical analysis and methods
+8,excel,tools,Microsoft Excel for data manipulation
+9,aws,cloud,Amazon Web Services cloud platform
+10,docker,devops,Containerization technology
+11,kubernetes,devops,Container orchestration platform
+12,git,tools,Version control system
+13,linux,operating_system,Linux operating system
+14,network security,security,Network security principles
+15,penetration testing,security,Security testing methodology
+16,leadership,soft_skills,Leadership and team management
+17,communication,soft_skills,Effective communication skills
+18,problem solving,soft_skills,Analytical problem solving
+19,project management,soft_skills,Project planning and execution
+20,teamwork,soft_skills,Collaboration and team cooperation
+21,time management,soft_skills,Efficient time utilization
+22,critical thinking,soft_skills,Logical reasoning and analysis
+23,adaptability,soft_skills,Flexibility and change management
+24,creativity,soft_skills,Innovative thinking and design
+25,emotional intelligence,soft_skills,Understanding and managing emotions

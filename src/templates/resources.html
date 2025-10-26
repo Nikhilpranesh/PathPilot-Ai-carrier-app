@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+
+{% block title %}Learning Resources - AI-Powered Career Path Advisor{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-primary">
+                <i class="fas fa-graduation-cap me-3"></i>Learning Resources
+            </h1>
+            <p class="lead text-muted">
+                Discover curated learning materials to develop the skills needed for your target career
+            </p>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="card border-0 shadow mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="searchInput" class="form-label">Search Resources</label>
+                        <input type="text" class="form-control" id="searchInput" placeholder="e.g., Python, Machine Learning...">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label for="skillFilter" class="form-label">Skill</label>
+                        <select class="form-select" id="skillFilter">
+                            <option value="">All Skills</option>
+                            <option value="python">Python</option>
+                            <option value="machine learning">Machine Learning</option>
+                            <option value="sql">SQL</option>
+                            <option value="statistics">Statistics</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label for="difficultyFilter" class="form-label">Difficulty</label>
+                        <select class="form-select" id="difficultyFilter">
+                            <option value="">All Levels</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label for="typeFilter" class="form-label">Type</label>
+                        <select class="form-select" id="typeFilter">
+                            <option value="">All Types</option>
+                            <option value="course">Course</option>
+                            <option value="tutorial">Tutorial</option>
+                            <option value="book">Book</option>
+                            <option value="video">Video</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">&nbsp;</label>
+                        <button class="btn btn-primary w-100" onclick="applyFilters()">
+                            <i class="fas fa-filter me-1"></i>Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resources Grid -->
+        <div class="row" id="resourcesGrid">
+            {% for resource in resources %}
+            <div class="col-lg-4 col-md-6 mb-4 resource-card">
+                <div class="card h-100 border-0 shadow">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title text-primary mb-0">{{ resource.title }}</h5>
+                            <span class="badge bg-{{ 'success' if resource.cost == 'free' else 'warning' if resource.cost == 'freemium' else 'secondary' }}">
+                                {{ resource.cost|title }}
+                            </span>
+                        </div>
+
+                        <p class="card-text text-muted">{{ resource.description }}</p>
+
+                        <div class="resource-meta mb-3">
+                            <div class="row">
+                                <div class="col-6">
+                                    <small class="text-muted">Difficulty</small>
+                                    <div class="fw-bold text-{{ 'success' if resource.difficulty_level == 'beginner' else 'warning' if resource.difficulty_level == 'intermediate' else 'danger' }}">
+                                        {{ resource.difficulty_level|title }}
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">Duration</small>
+                                    <div class="fw-bold text-info">{{ resource.duration or 'Self-paced' }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resource-tags mb-3">
+                            <small class="text-muted d-block mb-2">Tags:</small>
+                            <div class="d-flex flex-wrap gap-1">
+                                {% for tag in resource.tags %}
+                                <span class="badge bg-light text-dark">{{ tag }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="resource-actions">
+                            <a href="{{ resource.url }}" target="_blank" class="btn btn-primary btn-sm me-2">
+                                <i class="fas fa-external-link-alt me-1"></i>Visit Resource
+                            </a>
+                            {% if resource.rating %}
+                            <div class="d-inline-block">
+                                <small class="text-warning">
+                                    {% for i in range(resource.rating|int) %}
+                                    <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                    {% if resource.rating % resource.rating|int != 0 %}
+                                    <i class="fas fa-star-half-alt"></i>
+                                    {% endif %}
+                                    ({{ "%.1f"|format(resource.rating) }})
+                                </small>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="text-center py-5" style="display: none;">
+            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+            <h4 class="text-muted">No resources found</h4>
+            <p class="text-muted">Try adjusting your search criteria or browse all resources.</p>
+            <button class="btn btn-primary" onclick="resetFilters()">
+                <i class="fas fa-redo me-2"></i>Reset Filters
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.resource-card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+}
+
+.resource-meta .fw-bold {
+    font-size: 1rem;
+}
+
+.resource-tags .badge {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.6rem;
+}
+
+.resource-actions .btn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+}
+
+.badge.bg-success {
+    background-color: var(--success-color) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--warning-color) !important;
+    color: #000 !important;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Global variables
+let allResources = [];
+let filteredResources = [];
+
+// Initialize resources data
+document.addEventListener('DOMContentLoaded', function() {
+    initializeResources();
+    setupEventListeners();
+});
+
+function initializeResources() {
+    // Store all resources for filtering
+    allResources = Array.from(document.querySelectorAll('.resource-card')).map(card => ({
+        element: card,
+        title: card.querySelector('.card-title').textContent.toLowerCase(),
+        description: card.querySelector('.card-text').textContent.toLowerCase(),
+        tags: Array.from(card.querySelectorAll('.resource-tags .badge')).map(tag => tag.textContent.toLowerCase()),
+        difficulty: card.querySelector('.resource-meta .fw-bold').textContent.toLowerCase(),
+        type: 'course', // Default for demo
+        cost: card.querySelector('.badge').textContent.toLowerCase()
+    }));
+
+    filteredResources = [...allResources];
+}
+
+function setupEventListeners() {
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', debounce(handleSearch, 300));
+
+    // Filter functionality
+    const skillFilter = document.getElementById('skillFilter');
+    const difficultyFilter = document.getElementById('difficultyFilter');
+    const typeFilter = document.getElementById('typeFilter');
+
+    skillFilter.addEventListener('change', applyFilters);
+    difficultyFilter.addEventListener('change', applyFilters);
+    typeFilter.addEventListener('change', applyFilters);
+}
+
+function handleSearch() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+    if (query.length < 2) {
+        // Show all resources if search is too short
+        filteredResources = [...allResources];
+    } else {
+        // Filter resources based on search query
+        filteredResources = allResources.filter(resource =>
+            resource.title.includes(query) ||
+            resource.description.includes(query) ||
+            resource.tags.some(tag => tag.includes(query))
+        );
+    }
+
+    applyFilters();
+}
+
+function applyFilters() {
+    const skillFilter = document.getElementById('skillFilter').value;
+    const difficultyFilter = document.getElementById('difficultyFilter').value;
+    const typeFilter = document.getElementById('typeFilter').value;
+
+    let filtered = [...filteredResources];
+
+    // Apply skill filter
+    if (skillFilter) {
+        filtered = filtered.filter(resource =>
+            resource.tags.some(tag => tag.includes(skillFilter.toLowerCase()))
+        );
+    }
+
+    // Apply difficulty filter
+    if (difficultyFilter) {
+        filtered = filtered.filter(resource =>
+            resource.difficulty === difficultyFilter.toLowerCase()
+        );
+    }
+
+    // Apply type filter
+    if (typeFilter) {
+        filtered = filtered.filter(resource => resource.type === typeFilter.toLowerCase());
+    }
+
+    // Update display
+    updateResourcesDisplay(filtered);
+}
+
+function updateResourcesDisplay(resources) {
+    const resourcesGrid = document.getElementById('resourcesGrid');
+    const noResults = document.getElementById('noResults');
+
+    // Hide all resource cards
+    allResources.forEach(resource => {
+        resource.element.style.display = 'none';
+    });
+
+    if (resources.length === 0) {
+        // Show no results message
+        noResults.style.display = 'block';
+        resourcesGrid.style.display = 'none';
+    } else {
+        // Show filtered resources
+        noResults.style.display = 'none';
+        resourcesGrid.style.display = 'block';
+
+        resources.forEach(resource => {
+            resource.element.style.display = 'block';
+        });
+    }
+}
+
+function resetFilters() {
+    // Reset all filters
+    document.getElementById('searchInput').value = '';
+    document.getElementById('skillFilter').value = '';
+    document.getElementById('difficultyFilter').value = '';
+    document.getElementById('typeFilter').value = '';
+
+    // Reset display
+    filteredResources = [...allResources];
+    updateResourcesDisplay(filteredResources);
+}
+
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Add smooth animations
+function animateResourceCards() {
+    const cards = document.querySelectorAll('.resource-card');
+    cards.forEach((card, index) => {
+        setTimeout(() => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.5s ease-in-out';
+
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        }, index * 100);
+    });
+}
+
+// Initialize animations when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(animateResourceCards, 500);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,251 @@
+{
+  "auth_endpoints": {
+    "signup": {
+      "url": "/api/v1/users/signup",
+      "method": "POST",
+      "request_body": {
+        "username": "test_user",
+        "email": "test@example.com",
+        "password": "secure_password123",
+        "first_name": "Test",
+        "last_name": "User",
+        "academic_background": "Computer Science",
+        "experience_level": "beginner",
+        "skills": ["python", "basic programming"],
+        "interests": ["web development", "data science"]
+      },
+      "response_example": {
+        "message": "User registered successfully",
+        "user_id": "507f1f77bcf86cd799439011",
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+      }
+    },
+    "login": {
+      "url": "/api/v1/users/login",
+      "method": "POST",
+      "request_body": {
+        "email": "test@example.com",
+        "password": "secure_password123"
+      },
+      "response_example": {
+        "message": "Login successful",
+        "user_id": "507f1f77bcf86cd799439011",
+        "username": "test_user",
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+      }
+    },
+    "get_profile": {
+      "url": "/api/v1/users/profile",
+      "method": "GET",
+      "headers": {
+        "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+      },
+      "response_example": {
+        "user": {
+          "id": "507f1f77bcf86cd799439011",
+          "username": "test_user",
+          "email": "test@example.com",
+          "first_name": "Test",
+          "last_name": "User",
+          "is_verified": false,
+          "created_at": "2025-01-15T10:00:00"
+        },
+        "profile": {
+          "academic_background": "Computer Science",
+          "experience_level": "beginner",
+          "skills": ["python", "basic programming"],
+          "interests": ["web development", "data science"],
+          "education": null,
+          "work_experience": null,
+          "certifications": [],
+          "languages": [],
+          "location": null,
+          "bio": null
+        }
+      }
+    },
+    "update_profile": {
+      "url": "/api/v1/users/profile",
+      "method": "PUT",
+      "headers": {
+        "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+      },
+      "request_body": {
+        "first_name": "Updated",
+        "skills": ["python", "machine learning", "data analysis"],
+        "interests": ["artificial intelligence", "data science"],
+        "bio": "Passionate about AI and data science"
+      },
+      "response_example": {
+        "message": "Profile updated successfully"
+      }
+    }
+  },
+  "recommendations_endpoints": {
+    "get_career_recommendations": {
+      "url": "/api/v1/recommend/careers",
+      "method": "POST",
+      "request_body": {
+        "skills": ["python", "machine learning", "statistics"],
+        "interests": ["data science", "artificial intelligence"],
+        "experience_level": "intermediate",
+        "academic_background": "Computer Science",
+        "user_id": "507f1f77bcf86cd799439011"
+      },
+      "response_example": {
+        "recommendations": [
+          {
+            "career_title": "Data Scientist",
+            "description": "Analyze complex data to help organizations make better decisions using machine learning and statistical analysis.",
+            "why_recommended": {
+              "matching_skills": ["python", "machine learning", "statistics"],
+              "matching_interests": ["data science", "artificial intelligence"],
+              "overall_score": 0.92
+            },
+            "future_scope": "High demand expected to continue with AI/ML growth and increasing data generation.",
+            "market_demand_score": 85.5,
+            "required_skills": ["python", "machine learning", "statistics", "sql", "data analysis"],
+            "salary_range": {"min": 80000, "max": 150000, "currency": "USD"},
+            "growth_potential": "high",
+            "learning_resources": [
+              {
+                "title": "Python for Data Science",
+                "url": "https://www.coursera.org/learn/python-data-science",
+                "type": "course",
+                "difficulty": "beginner"
+              }
+            ]
+          }
+        ],
+        "total_recommendations": 1,
+        "assessment_timestamp": "2025-01-15T10:00:00"
+      }
+    },
+    "get_career_details": {
+      "url": "/api/v1/recommend/careers/507f1f77bcf86cd799439011",
+      "method": "GET",
+      "response_example": {
+        "id": "507f1f77bcf86cd799439011",
+        "title": "Data Scientist",
+        "description": "Analyze complex data to help organizations make better decisions using machine learning and statistical analysis.",
+        "category": "Technology",
+        "required_skills": ["python", "machine learning", "statistics", "sql", "data analysis"],
+        "preferred_skills": ["deep learning", "big data", "cloud computing", "nlp"],
+        "soft_skills": ["problem solving", "communication", "critical thinking", "teamwork"],
+        "salary_range": {"min": 80000, "max": 150000, "currency": "USD"},
+        "growth_potential": "high",
+        "job_outlook": "excellent",
+        "future_scope": "High demand expected to continue with AI/ML growth and increasing data generation.",
+        "market_demand_score": 85.5,
+        "job_market_trends": {
+          "demand_score": 85.5,
+          "growth_rate": 12.3,
+          "job_postings": 1500,
+          "salary_trend": "increasing",
+          "market_status": "growing",
+          "last_updated": "2025-01-15T10:00:00"
+        },
+        "learning_resources": [
+          {
+            "id": "507f1f77bcf86cd799439012",
+            "title": "Python for Data Science",
+            "description": "Comprehensive course covering Python fundamentals for data analysis and machine learning.",
+            "url": "https://www.coursera.org/learn/python-data-science",
+            "type": "course",
+            "difficulty": "beginner",
+            "cost": "free",
+            "provider": "Coursera",
+            "rating": 4.7
+          }
+        ],
+        "created_at": "2025-01-15T10:00:00",
+        "updated_at": "2025-01-15T10:00:00"
+      }
+    },
+    "list_careers": {
+      "url": "/api/v1/recommend/careers?category=Technology&limit=5",
+      "method": "GET",
+      "response_example": {
+        "careers": [
+          {
+            "id": "507f1f77bcf86cd799439011",
+            "title": "Data Scientist",
+            "description": "Analyze complex data to help organizations make better decisions using machine learning and statistical analysis.",
+            "category": "Technology",
+            "required_skills": ["python", "machine learning", "statistics", "sql", "data analysis"],
+            "growth_potential": "high",
+            "job_outlook": "excellent",
+            "market_demand_score": 85.5
+          }
+        ],
+        "total_count": 1,
+        "limit": 5,
+        "offset": 0,
+        "has_more": false
+      }
+    },
+    "list_skills": {
+      "url": "/api/v1/recommend/skills",
+      "method": "GET",
+      "response_example": {
+        "skills": ["python", "machine learning", "statistics", "sql", "data analysis", "programming", "algorithms"],
+        "total_skills": 7
+      }
+    },
+    "list_categories": {
+      "url": "/api/v1/recommend/categories",
+      "method": "GET",
+      "response_example": {
+        "categories": ["Technology", "Business", "Design"],
+        "total_categories": 3
+      }
+    }
+  },
+  "testing_scenarios": {
+    "new_user_journey": [
+      "1. Sign up with /api/v1/users/signup",
+      "2. Login with /api/v1/users/login",
+      "3. Get profile with /api/v1/users/profile",
+      "4. Update profile with /api/v1/users/profile (PUT)",
+      "5. Get career recommendations with /api/v1/recommend/careers",
+      "6. View specific career details with /api/v1/recommend/careers/{id}"
+    ],
+    "existing_user_journey": [
+      "1. Login with /api/v1/users/login",
+      "2. Get updated profile with /api/v1/users/profile",
+      "3. Browse careers with /api/v1/recommend/careers",
+      "4. Filter by category or skills",
+      "5. Get detailed career information"
+    ]
+  },
+  "error_responses": {
+    "validation_error": {
+      "error": "Missing required fields",
+      "status": 400
+    },
+    "unauthorized": {
+      "error": "Missing or invalid authorization header",
+      "status": 401
+    },
+    "user_not_found": {
+      "error": "User not found",
+      "status": 404
+    },
+    "career_not_found": {
+      "error": "Career not found",
+      "status": 404
+    },
+    "internal_error": {
+      "error": "Internal server error",
+      "status": 500
+    }
+  },
+  "authentication_notes": {
+    "token_format": "Bearer {JWT_TOKEN}",
+    "token_expiry": "1 hour (3600 seconds)",
+    "required_headers": {
+      "Authorization": "Bearer {JWT_TOKEN}",
+      "Content-Type": "application/json"
+    }
+  }
+}

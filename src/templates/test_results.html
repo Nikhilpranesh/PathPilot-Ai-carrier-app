@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Test Results - AI-Powered Career Path Advisor{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-primary">
+                    <i class="fas fa-vial me-3"></i>Test Results
+                </h1>
+                <p class="lead text-muted">
+                    This is a test page to verify the recommendation system is working
+                </p>
+            </div>
+
+            <div class="card border-0 shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-check-circle me-2"></i>Recommendation System Status: Working
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h5>Test Data Used:</h5>
+                    <ul>
+                        <li>Skills: {{ user_data.skills|join(', ') }}</li>
+                        <li>Interests: {{ user_data.interests|join(', ') }}</li>
+                        <li>Academic Background: {{ user_data.academic_background }}</li>
+                        <li>Experience Level: {{ user_data.experience_level }}</li>
+                    </ul>
+
+                    <h5>Recommendations Generated: {{ recommendations|length }}</h5>
+                    {% for rec in recommendations %}
+                    <div class="border rounded p-3 mb-3">
+                        <h6>{{ rec.career_title }} ({{ "%.1f"|format(rec.match_score * 100) }}% match)</h6>
+                        <p>{{ rec.career_description }}</p>
+                        <div class="d-flex flex-wrap">
+                            {% for skill in rec.matching_skills %}
+                            <span class="badge bg-success me-1 mb-1">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('web.assessment') }}" class="btn btn-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Assessment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

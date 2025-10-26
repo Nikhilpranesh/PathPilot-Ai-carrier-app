@@ -1,0 +1,11 @@
+id,career_id,demand_score,growth_rate,job_postings,salary_trend,market_status,timestamp
+1,1,0.9,0.15,12500,increasing,hot,2025-01-15 10:00:00
+2,2,0.85,0.12,18900,increasing,hot,2025-01-15 10:00:00
+3,3,0.8,0.10,8500,stable,stable,2025-01-15 10:00:00
+4,4,0.75,0.08,7200,stable,stable,2025-01-15 10:00:00
+5,5,0.7,0.05,15000,stable,stable,2025-01-15 10:00:00
+6,6,0.9,0.18,9800,increasing,hot,2025-01-15 10:00:00
+7,7,0.65,0.03,11000,stable,stable,2025-01-15 10:00:00
+8,8,0.95,0.20,6800,increasing,very_hot,2025-01-15 10:00:00
+9,9,0.6,0.02,9500,stable,stable,2025-01-15 10:00:00
+10,10,0.95,0.25,4200,increasing,very_hot,2025-01-15 10:00:00

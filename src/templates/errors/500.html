@@ -1,0 +1,376 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - AI-Powered Career Path Advisor{% endblock %}
+
+{% block content %}
+<div class="error-page text-center py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <!-- Error Icon -->
+                <div class="error-icon mb-4">
+                    <i class="fas fa-exclamation-triangle fa-5x text-warning"></i>
+                </div>
+
+                <!-- Error Message -->
+                <h1 class="display-1 fw-bold text-danger mb-3">500</h1>
+                <h2 class="h3 text-dark mb-3">Internal Server Error</h2>
+                <p class="lead text-muted mb-4">
+                    Oops! Something went wrong on our end. Our team has been notified and is working to fix the issue.
+                    <br>Please try again in a few moments.
+                </p>
+
+                <!-- Error Details (for developers) -->
+                {% if error_id %}
+                <div class="error-details mb-4">
+                    <div class="card border-warning">
+                        <div class="card-body">
+                            <h6 class="text-warning mb-2">
+                                <i class="fas fa-bug me-2"></i>Error Reference
+                            </h6>
+                            <p class="text-muted small mb-2">
+                                If this problem persists, please contact support with this reference:
+                            </p>
+                            <code class="bg-light px-2 py-1 rounded">{{ error_id }}</code>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Action Buttons -->
+                <div class="action-buttons mb-4">
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <button class="btn btn-primary btn-lg" onclick="retryPage()">
+                            <i class="fas fa-redo me-2"></i>Try Again
+                        </button>
+                        <a href="{{ url_for('web.index') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-home me-2"></i>Go Home
+                        </a>
+                        <button class="btn btn-outline-secondary btn-lg" onclick="goBack()">
+                            <i class="fas fa-arrow-left me-2"></i>Go Back
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="quick-navigation mb-4">
+                    <h6 class="text-muted mb-3">Quick Navigation</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <a href="{{ url_for('web.assessment') }}" class="text-decoration-none">
+                                <i class="fas fa-clipboard-check me-2 text-success"></i>Career Assessment
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <a href="{{ url_for('web.careers') }}" class="text-decoration-none">
+                                <i class="fas fa-search me-2 text-info"></i>Browse Careers
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <a href="{{ url_for('web.resources') }}" class="text-decoration-none">
+                                <i class="fas fa-graduation-cap me-2 text-warning"></i>Learning Resources
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <a href="{{ url_for('web.trends') }}" class="text-decoration-none">
+                                <i class="fas fa-chart-line me-2 text-primary"></i>Market Trends
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Check -->
+                <div class="status-check mb-4">
+                    <div class="card border-0 shadow">
+                        <div class="card-body text-center">
+                            <h6 class="text-primary mb-3">System Status</h6>
+                            <div class="status-indicators">
+                                <div class="status-item d-inline-block me-4">
+                                    <span class="status-dot bg-success"></span>
+                                    <small class="text-muted">API</small>
+                                </div>
+                                <div class="status-item d-inline-block me-4">
+                                    <span class="status-dot bg-success"></span>
+                                    <small class="text-muted">Database</small>
+                                </div>
+                                <div class="status-item d-inline-block">
+                                    <span class="status-dot bg-success"></span>
+                                    <small class="text-muted">Services</small>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary mt-2" onclick="checkSystemStatus()">
+                                <i class="fas fa-sync-alt me-1"></i>Check Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help & Support -->
+                <div class="help-support">
+                    <div class="card border-0 shadow">
+                        <div class="card-body text-center">
+                            <h6 class="text-primary mb-3">Need Immediate Help?</h6>
+                            <p class="text-muted mb-3">
+                                Our support team is available to help resolve any issues you're experiencing.
+                            </p>
+                            <div class="d-flex justify-content-center gap-2">
+                                <a href="{{ url_for('web.contact') }}" class="btn btn-success">
+                                    <i class="fas fa-headset me-2"></i>Contact Support
+                                </a>
+                                <a href="mailto:support@careeradvisor.com" class="btn btn-outline-success">
+                                    <i class="fas fa-envelope me-2"></i>Email Support
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.error-page {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+}
+
+.error-icon {
+    animation: pulse 2s infinite;
+}
+
+.error-icon i {
+    opacity: 0.8;
+}
+
+.error-details .card {
+    border-radius: 10px;
+    background: #fff3cd;
+}
+
+.error-details code {
+    font-size: 0.9rem;
+    color: #856404;
+}
+
+.action-buttons .btn {
+    border-radius: 25px;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+}
+
+.action-buttons .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.quick-navigation a {
+    color: #6c757d;
+    transition: color 0.3s ease;
+    display: block;
+    padding: 0.5rem;
+    border-radius: 8px;
+}
+
+.quick-navigation a:hover {
+    color: var(--primary-color);
+    background: #f8f9fa;
+    text-decoration: none;
+}
+
+.status-check .card {
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.status-indicators .status-item {
+    text-align: center;
+}
+
+.status-dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 auto 0.5rem;
+}
+
+.help-support .card {
+    border-radius: 15px;
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .error-page {
+        padding: 2rem 0;
+    }
+
+    .action-buttons .btn {
+        margin-bottom: 0.5rem;
+        width: 100%;
+    }
+
+    .quick-navigation .row > div {
+        text-align: center;
+    }
+
+    .status-indicators .status-item {
+        margin-bottom: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    setupErrorPage();
+    setupErrorTracking();
+});
+
+function setupErrorPage() {
+    // Add fade-in animation to elements
+    const elements = document.querySelectorAll('.error-icon, .error-page h1, .error-page h2, .error-page p, .action-buttons, .quick-navigation, .status-check, .help-support');
+
+    elements.forEach((element, index) => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(20px)';
+
+        setTimeout(() => {
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+
+    // Setup status indicators
+    setupStatusIndicators();
+}
+
+function setupErrorTracking() {
+    // Track 500 errors for monitoring
+    console.log('500 error occurred on:', window.location.pathname);
+
+    // You can integrate with error monitoring services like Sentry, LogRocket, etc.
+    if (typeof Sentry !== 'undefined') {
+        Sentry.captureException(new Error('500 Internal Server Error'));
+    }
+
+    // Track in Google Analytics
+    if (typeof gtag !== 'undefined') {
+        gtag('event', 'server_error', {
+            'event_category': 'error',
+            'event_label': window.location.pathname
+        });
+    }
+}
+
+function setupStatusIndicators() {
+    // Simulate real-time status checking
+    const statusDots = document.querySelectorAll('.status-dot');
+
+    // Randomly update status (in real app, this would check actual system status)
+    setInterval(() => {
+        statusDots.forEach(dot => {
+            const random = Math.random();
+            if (random > 0.95) { // 5% chance of status change
+                dot.classList.remove('bg-success', 'bg-warning', 'bg-danger');
+                dot.classList.add('bg-success'); // Assume mostly healthy
+            }
+        });
+    }, 5000);
+}
+
+function retryPage() {
+    const retryButton = event.target;
+    const originalText = retryButton.innerHTML;
+
+    retryButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Retrying...';
+    retryButton.disabled = true;
+
+    // Simulate retry attempt
+    setTimeout(() => {
+        window.location.reload();
+    }, 2000);
+}
+
+function goBack() {
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = '{{ url_for("web.index") }}';
+    }
+}
+
+function checkSystemStatus() {
+    const checkButton = event.target;
+    const originalText = checkButton.innerHTML;
+
+    checkButton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Checking...';
+    checkButton.disabled = true;
+
+    // Simulate status check
+    setTimeout(() => {
+        showStatusUpdate();
+        checkButton.innerHTML = originalText;
+        checkButton.disabled = false;
+    }, 2000);
+}
+
+function showStatusUpdate() {
+    const statusDots = document.querySelectorAll('.status-dot');
+
+    // Simulate status update
+    statusDots.forEach((dot, index) => {
+        setTimeout(() => {
+            dot.classList.remove('bg-success', 'bg-warning', 'bg-danger');
+            dot.classList.add('bg-success');
+        }, index * 200);
+    });
+
+    showNotification('System status updated - All systems operational', 'success');
+}
+
+function showNotification(message, type = 'info') {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'info'} alert-dismissible fade show position-fixed`;
+    alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+
+    document.body.appendChild(alertDiv);
+
+    setTimeout(() => {
+        if (alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 5000);
+}
+
+// Auto-retry after 30 seconds
+setTimeout(() => {
+    if (window.location.pathname.includes('500')) {
+        console.log('Auto-retrying page after 30 seconds...');
+        // Uncomment the line below to enable auto-retry
+        // window.location.reload();
+    }
+}, 30000);
+</script>
+{% endblock %}

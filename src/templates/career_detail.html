@@ -1,0 +1,403 @@
+{% extends "base.html" %}
+
+{% block title %}{{ career.title }} - AI-Powered Career Path Advisor{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <!-- Career Header -->
+        <div class="career-header mb-5">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h1 class="display-5 fw-bold text-primary mb-0">{{ career.title }}</h1>
+                <div class="career-badges">
+                    <span class="badge bg-success fs-6 me-2">{{ career.growth_potential }}</span>
+                    <span class="badge bg-info fs-6">{{ career.job_outlook }}</span>
+                </div>
+            </div>
+            <p class="lead text-muted">{{ career.description }}</p>
+            <div class="career-meta">
+                <span class="text-muted me-4">
+                    <i class="fas fa-dollar-sign me-1"></i>{{ career.salary_range }}
+                </span>
+                <span class="text-muted me-4">
+                    <i class="fas fa-chart-line me-1"></i>{{ career.growth_potential }} Growth
+                </span>
+                <span class="text-muted">
+                    <i class="fas fa-eye me-1"></i>{{ career.job_outlook }} Outlook
+                </span>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <!-- Skills Section -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="text-primary mb-3">
+                            <i class="fas fa-tools me-2"></i>Required Skills
+                        </h4>
+                        <div class="skills-grid">
+                            {% for skill in career.required_skills %}
+                            <span class="badge bg-primary fs-6 me-2 mb-2">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                These are the key skills typically required for this career path
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Career Path Section -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="text-primary mb-3">
+                            <i class="fas fa-route me-2"></i>Career Path & Progression
+                        </h4>
+                        <div class="career-progression">
+                            <div class="progression-step mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="progression-number me-3">1</div>
+                                    <div>
+                                        <h6 class="mb-1">Entry Level</h6>
+                                        <p class="text-muted mb-0">Start with basic responsibilities and foundational skills</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progression-step mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="progression-number me-3">2</div>
+                                    <div>
+                                        <h6 class="mb-1">Mid-Level</h6>
+                                        <p class="text-muted mb-0">Take on more complex projects and leadership roles</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progression-step mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="progression-number me-3">3</div>
+                                    <div>
+                                        <h6 class="mb-1">Senior Level</h6>
+                                        <p class="text-muted mb-0">Lead teams and strategic initiatives</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progression-step">
+                                <div class="d-flex align-items-center">
+                                    <div class="progression-number me-3">4</div>
+                                    <div>
+                                        <h6 class="mb-1">Executive Level</h6>
+                                        <p class="text-muted mb-0">Drive organizational strategy and vision</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Market Trends -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="text-primary mb-3">
+                            <i class="fas fa-chart-bar me-2"></i>Job Market Trends
+                        </h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="trend-stat">
+                                    <h5 class="text-success mb-1">High Demand</h5>
+                                    <p class="text-muted mb-0">Growing job opportunities in this field</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="trend-stat">
+                                    <h5 class="text-primary mb-1">Salary Growth</h5>
+                                    <p class="text-muted mb-0">Above-average salary increases expected</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="trend-stat">
+                                    <h5 class="text-info mb-1">Remote Work</h5>
+                                    <p class="text-muted mb-0">High potential for remote/hybrid work</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="trend-stat">
+                                    <h5 class="text-warning mb-1">Skill Evolution</h5>
+                                    <p class="text-muted mb-0">Skills continuously evolving with technology</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Resources -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="text-primary mb-3">
+                            <i class="fas fa-graduation-cap me-2"></i>Learning Resources
+                        </h4>
+                        <div class="resources-grid">
+                            {% for resource in learning_resources %}
+                            <div class="resource-card mb-3">
+                                <div class="card border h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-primary mb-2">{{ resource.title }}</h6>
+                                        <p class="card-text small text-muted mb-2">{{ resource.description }}</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-{{ 'success' if resource.cost == 'free' else 'warning' }}">{{ resource.cost }}</span>
+                                            <a href="{{ resource.url }}" target="_blank" class="btn btn-sm btn-outline-primary">Visit Resource</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="text-center mt-3">
+                            <a href="{{ url_for('web.resources') }}" class="btn btn-outline-primary">View All Resources</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Quick Assessment -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="text-primary mb-3">How Well Do You Match?</h5>
+                        <p class="text-muted small mb-3">Take a quick assessment to see how your skills align with this career</p>
+                        <a href="{{ url_for('web.assessment') }}" class="btn btn-primary w-100 mb-2">Take Assessment</a>
+                        <a href="{{ url_for('web.careers') }}" class="btn btn-outline-primary w-100">Browse Other Careers</a>
+                    </div>
+                </div>
+
+                <!-- Similar Careers -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="text-primary mb-3">Similar Careers</h5>
+                        <div class="similar-careers">
+                            {% for similar_career in similar_careers %}
+                            <div class="similar-career mb-3">
+                                <h6 class="mb-1">
+                                    <a href="{{ url_for('web.career_detail', career_id=similar_career.id) }}" class="text-decoration-none">
+                                        {{ similar_career.title }}
+                                    </a>
+                                </h6>
+                                <p class="text-muted small mb-0">{{ similar_career.description[:100] }}...</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Industry Insights -->
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="text-primary mb-3">Industry Insights</h5>
+                        <div class="insights">
+                            <div class="insight-item mb-3">
+                                <h6 class="text-success mb-1">Growth Rate</h6>
+                                <p class="text-muted small mb-0">15% annual growth expected</p>
+                            </div>
+                            <div class="insight-item mb-3">
+                                <h6 class="text-info mb-1">Top Industries</h6>
+                                <p class="text-muted small mb-0">Technology, Healthcare, Finance</p>
+                            </div>
+                            <div class="insight-item">
+                                <h6 class="text-warning mb-1">Key Trends</h6>
+                                <p class="text-muted small mb-0">AI integration, remote work, skill specialization</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share Career -->
+                <div class="card border-0 shadow">
+                    <div class="card-body p-4">
+                        <h5 class="text-primary mb-3">Share This Career</h5>
+                        <div class="share-buttons">
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="shareCareer('linkedin')">
+                                <i class="fab fa-linkedin me-1"></i>LinkedIn
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="shareCareer('twitter')">
+                                <i class="fab fa-twitter me-1"></i>Twitter
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="shareCareer('email')">
+                                <i class="fas fa-envelope me-1"></i>Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="text-center mt-5">
+            <a href="{{ url_for('web.assessment') }}" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-clipboard-check me-2"></i>Take Career Assessment
+            </a>
+            <a href="{{ url_for('web.careers') }}" class="btn btn-outline-primary btn-lg me-3">
+                <i class="fas fa-search me-2"></i>Explore Other Careers
+            </a>
+            <a href="{{ url_for('web.resources') }}" class="btn btn-outline-success btn-lg">
+                <i class="fas fa-graduation-cap me-2"></i>View Learning Resources
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.career-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.career-badges .badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+}
+
+.career-meta {
+    margin-top: 1rem;
+}
+
+.progression-number {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.trend-stat {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.resource-card .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resource-card .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.similar-career {
+    padding: 1rem;
+    border-left: 3px solid var(--primary-color);
+    background: #f8f9fa;
+    border-radius: 0 8px 8px 0;
+}
+
+.insight-item {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.share-buttons .btn {
+    transition: all 0.3s ease;
+}
+
+.share-buttons .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+    .career-header {
+        padding: 1.5rem;
+    }
+
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    setupCareerDetail();
+});
+
+function setupCareerDetail() {
+    // Add animation to progression steps
+    const progressionSteps = document.querySelectorAll('.progression-step');
+    progressionSteps.forEach((step, index) => {
+        setTimeout(() => {
+            step.style.opacity = '1';
+            step.style.transform = 'translateX(0)';
+        }, index * 200);
+    });
+
+    // Add animation to trend stats
+    const trendStats = document.querySelectorAll('.trend-stat');
+    trendStats.forEach((stat, index) => {
+        setTimeout(() => {
+            stat.style.opacity = '1';
+            stat.style.transform = 'translateY(0)';
+        }, index * 150);
+    });
+}
+
+function shareCareer(platform) {
+    const careerTitle = '{{ career.title }}';
+    const careerUrl = window.location.href;
+    const message = `Check out this career path: ${careerTitle}`;
+
+    let shareUrl = '';
+
+    switch(platform) {
+        case 'linkedin':
+            shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(careerUrl)}`;
+            break;
+        case 'twitter':
+            shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}&url=${encodeURIComponent(careerUrl)}`;
+            break;
+        case 'email':
+            shareUrl = `mailto:?subject=${encodeURIComponent(careerTitle)}&body=${encodeURIComponent(message + ' ' + careerUrl)}`;
+            break;
+    }
+
+    if (shareUrl) {
+        window.open(shareUrl, '_blank');
+    }
+}
+
+// Add smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

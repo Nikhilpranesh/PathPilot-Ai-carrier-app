@@ -1,0 +1,378 @@
+{% extends "base.html" %}
+
+{% block title %}Career Assessment - PathPilot{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-primary">
+                <i class="fas fa-clipboard-check me-3"></i>Career Assessment
+            </h1>
+            <p class="lead text-muted">
+                Complete this comprehensive assessment to receive personalized career recommendations from PathPilot
+            </p>
+        </div>
+
+        <div class="card border-0 shadow">
+            <div class="card-body p-5">
+                <form method="POST" id="assessmentForm">
+                    <!-- Skills Section -->
+                    <div class="assessment-section mb-5">
+                        <h3 class="text-primary mb-4">
+                            <i class="fas fa-tools me-2"></i>Technical Skills
+                        </h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Programming Languages</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="python"
+                                        id="python">
+                                    <label class="form-check-label" for="python">Python</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="java"
+                                        id="java">
+                                    <label class="form-check-label" for="java">Java</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="javascript"
+                                        id="javascript">
+                                    <label class="form-check-label" for="javascript">JavaScript</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="c++" id="c++">
+                                    <label class="form-check-label" for="c++">C++</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="r" id="r">
+                                    <label class="form-check-label" for="r">R</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="sql" id="sql">
+                                    <label class="form-check-label" for="sql">SQL</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Data Science & ML</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills"
+                                        value="machine learning" id="ml">
+                                    <label class="form-check-label" for="ml">Machine Learning</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="data analysis"
+                                        id="da">
+                                    <label class="form-check-label" for="da">Data Analysis</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="statistics"
+                                        id="stats">
+                                    <label class="form-check-label" for="stats">Statistics</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="deep learning"
+                                        id="dl">
+                                    <label class="form-check-label" for="dl">Deep Learning</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="nlp" id="nlp">
+                                    <label class="form-check-label" for="nlp">Natural Language Processing</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Web Technologies</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="html"
+                                        id="html">
+                                    <label class="form-check-label" for="html">HTML/CSS</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="react"
+                                        id="react">
+                                    <label class="form-check-label" for="react">React</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="nodejs"
+                                        id="nodejs">
+                                    <label class="form-check-label" for="nodejs">Node.js</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="django"
+                                        id="django">
+                                    <label class="form-check-label" for="django">Django/Flask</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Tools & Platforms</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="git" id="git">
+                                    <label class="form-check-label" for="git">Git</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="docker"
+                                        id="docker">
+                                    <label class="form-check-label" for="docker">Docker</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="aws" id="aws">
+                                    <label class="form-check-label" for="aws">AWS/Azure</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="tableau"
+                                        id="tableau">
+                                    <label class="form-check-label" for="tableau">Tableau/PowerBI</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soft Skills Section -->
+                    <div class="assessment-section mb-5">
+                        <h3 class="text-primary mb-4">
+                            <i class="fas fa-users me-2"></i>Soft Skills & Competencies
+                        </h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Communication & Leadership</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="communication"
+                                        id="comm">
+                                    <label class="form-check-label" for="comm">Communication</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="leadership"
+                                        id="lead">
+                                    <label class="form-check-label" for="lead">Leadership</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="teamwork"
+                                        id="team">
+                                    <label class="form-check-label" for="team">Teamwork</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="presentation"
+                                        id="pres">
+                                    <label class="form-check-label" for="pres">Presentation Skills</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Problem Solving & Analysis</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills"
+                                        value="problem solving" id="prob">
+                                    <label class="form-check-label" for="prob">Problem Solving</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills"
+                                        value="critical thinking" id="crit">
+                                    <label class="form-check-label" for="crit">Critical Thinking</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills"
+                                        value="analytical thinking" id="anal">
+                                    <label class="form-check-label" for="anal">Analytical Thinking</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="creativity"
+                                        id="creat">
+                                    <label class="form-check-label" for="creat">Creativity</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interests Section -->
+                    <div class="assessment-section mb-5">
+                        <h3 class="text-primary mb-4">
+                            <i class="fas fa-heart me-2"></i>Areas of Interest
+                        </h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Technology & Innovation</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="interests"
+                                        value="artificial intelligence" id="ai">
+                                    <label class="form-check-label" for="ai">Artificial Intelligence</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="interests"
+                                        value="data science" id="ds">
+                                    <label class="form-check-label" for="ds">Data Science</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="interests"
+                                        value="software development" id="sd">
+                                    <label class="form-check-label" for="sd">Software Development</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="interests"
+                                        value="cybersecurity" id="sec">
+                                    <label class="form-check-label" for="sec">Cybersecurity</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Business & Strategy</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="interests"
+                                        value="business strategy" id="bs">
+                                    <label class="form-check-label" for="bs">Business Strategy</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="interests"
+                                        value="product management" id="pm">
+                                    <label class="form-check-label" for="pm">Product Management</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="interests" value="consulting"
+                                        id="cons">
+                                    <label class="form-check-label" for="cons">Consulting</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="interests"
+                                        value="entrepreneurship" id="ent">
+                                    <label class="form-check-label" for="ent">Entrepreneurship</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Background Section -->
+                    <div class="assessment-section mb-5">
+                        <h3 class="text-primary mb-4">
+                            <i class="fas fa-graduation-cap me-2"></i>Educational & Professional Background
+                        </h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="academic_background" class="form-label fw-bold">Academic Background</label>
+                                <select class="form-select" id="academic_background" name="academic_background"
+                                    required>
+                                    <option value="">Select your background</option>
+                                    <option value="computer science">Computer Science</option>
+                                    <option value="engineering">Engineering (Any discipline)</option>
+                                    <option value="mathematics">Mathematics/Statistics</option>
+                                    <option value="physics">Physics</option>
+                                    <option value="business">Business/Management</option>
+                                    <option value="economics">Economics</option>
+                                    <option value="psychology">Psychology</option>
+                                    <option value="biology">Biology/Life Sciences</option>
+                                    <option value="chemistry">Chemistry</option>
+                                    <option value="arts">Arts & Humanities</option>
+                                    <option value="social sciences">Social Sciences</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="experience_level" class="form-label fw-bold">Professional Experience
+                                    Level</label>
+                                <select class="form-select" id="experience_level" name="experience_level" required>
+                                    <option value="">Select your level</option>
+                                    <option value="beginner">Beginner (0-2 years)</option>
+                                    <option value="intermediate">Intermediate (3-5 years)</option>
+                                    <option value="advanced">Advanced (6-10 years)</option>
+                                    <option value="expert">Expert (10+ years)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="additional_info" class="form-label fw-bold">Additional Information</label>
+                            <textarea class="form-control" id="additional_info" name="additional_info" rows="3"
+                                placeholder="Tell us about any other relevant experience, certifications, or interests..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Submit Section -->
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-search me-2"></i>Get My Career Recommendations
+                        </button>
+                        <p class="text-muted mt-3">
+                            <i class="fas fa-clock me-1"></i>This assessment takes approximately 5-10 minutes to
+                            complete
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .assessment-section {
+        border-bottom: 1px solid #e9ecef;
+        padding-bottom: 2rem;
+    }
+
+    .assessment-section:last-child {
+        border-bottom: none;
+    }
+
+    .form-check {
+        margin-bottom: 0.5rem;
+    }
+
+    .form-check-input:checked {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .form-label {
+        color: #495057;
+    }
+
+    .card {
+        border-radius: 15px;
+    }
+
+    .btn-lg {
+        border-radius: 25px;
+        padding: 12px 40px;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('assessmentForm').addEventListener('submit', function (e) {
+        const skills = document.querySelectorAll('input[name="skills"]:checked');
+        const interests = document.querySelectorAll('input[name="interests"]:checked');
+        const academic = document.getElementById('academic_background').value;
+        const experience = document.getElementById('experience_level').value;
+
+        if (skills.length === 0) {
+            e.preventDefault();
+            alert('Please select at least one skill.');
+            return;
+        }
+
+        if (academic === '' || experience === '') {
+            e.preventDefault();
+            alert('Please fill in all required fields.');
+            return;
+        }
+
+        // Show loading state
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Analyzing your career path...';
+        submitBtn.disabled = true;
+
+        // Add a message to the page
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'alert alert-info mt-3';
+        messageDiv.innerHTML = '<i class="fas fa-cog fa-spin me-2"></i>Processing your assessment. This may take a few seconds...';
+        e.target.appendChild(messageDiv);
+    });
+</script>
+{% endblock %}
