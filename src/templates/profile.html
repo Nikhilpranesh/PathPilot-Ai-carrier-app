@@ -11,11 +11,18 @@
                 <div class="col-md-3 text-center mb-3">
                     <div class="profile-avatar">
                         <div class="avatar-placeholder">
+                            {% if user.avatar %}
+                            <img src="{{ user.avatar }}" alt="User Avatar" class="rounded-circle"
+                                style="width: 120px; height: 120px; object-fit: cover;">
+                            {% else %}
                             <i class="fas fa-user fa-3x text-primary"></i>
+                            {% endif %}
                         </div>
                         <button class="btn btn-sm btn-outline-primary mt-2" onclick="changeAvatar()">
                             <i class="fas fa-camera me-1"></i>Change Photo
                         </button>
+                        <input type="file" id="avatarUpload" accept="image/*" style="display: none;"
+                            onchange="uploadAvatar(event)">
                     </div>
                 </div>
                 <div class="col-md-9">
@@ -52,7 +59,8 @@
                         <form id="profileForm">
                             <div class="mb-3">
                                 <label for="username" class="form-label">Username</label>
-                                <input type="text" class="form-control" id="username" value="{{ user.username }}" readonly>
+                                <input type="text" class="form-control" id="username" value="{{ user.username }}"
+                                    readonly>
                             </div>
                             <div class="mb-3">
                                 <label for="email" class="form-label">Email</label>
@@ -60,20 +68,27 @@
                             </div>
                             <div class="mb-3">
                                 <label for="academicBackground" class="form-label">Academic Background</label>
-                                <textarea class="form-control" id="academicBackground" rows="3">{{ user.academic_background or '' }}</textarea>
+                                <textarea class="form-control" id="academicBackground"
+                                    rows="3">{{ user.academic_background or '' }}</textarea>
                             </div>
                             <div class="mb-3">
                                 <label for="experienceLevel" class="form-label">Experience Level</label>
                                 <select class="form-select" id="experienceLevel">
-                                    <option value="beginner" {{ 'selected' if user.experience_level == 'beginner' }}>Beginner</option>
-                                    <option value="intermediate" {{ 'selected' if user.experience_level == 'intermediate' }}>Intermediate</option>
-                                    <option value="advanced" {{ 'selected' if user.experience_level == 'advanced' }}>Advanced</option>
-                                    <option value="expert" {{ 'selected' if user.experience_level == 'expert' }}>Expert</option>
+                                    <option value="beginner" {{ 'selected' if user.experience_level=='beginner' }}>
+                                        Beginner</option>
+                                    <option value="intermediate" {{ 'selected' if user.experience_level=='intermediate'
+                                        }}>Intermediate</option>
+                                    <option value="advanced" {{ 'selected' if user.experience_level=='advanced' }}>
+                                        Advanced</option>
+                                    <option value="expert" {{ 'selected' if user.experience_level=='expert' }}>Expert
+                                    </option>
                                 </select>
                             </div>
                             <div class="mb-3">
                                 <label for="interests" class="form-label">Interests</label>
-                                <input type="text" class="form-control" id="interests" value="{{ user.interests|join(', ') if user.interests else '' }}" placeholder="Enter interests separated by commas">
+                                <input type="text" class="form-control" id="interests"
+                                    value="{{ user.interests|join(', ') if user.interests else '' }}"
+                                    placeholder="Enter interests separated by commas">
                             </div>
                             <button type="submit" class="btn btn-primary w-100">Update Profile</button>
                         </form>
@@ -120,7 +135,8 @@
                         <div class="assessment-timeline">
                             {% for assessment in assessments %}
                             <div class="timeline-item mb-3">
-                                <div class="timeline-date text-muted small">{{ assessment.created_at | datetimeformat('%B %d, %Y') }}</div>
+                                <div class="timeline-date text-muted small">{{ assessment.created_at |
+                                    datetimeformat('%B %d, %Y') }}</div>
                                 <div class="timeline-content">
                                     <h6 class="mb-1">Career Assessment #{{ assessment.id }}</h6>
                                     <div class="skills-used mb-2">
@@ -137,7 +153,8 @@
                                         {% endfor %}
                                     </div>
                                     {% endif %}
-                                    <a href="#" class="btn btn-sm btn-outline-primary" onclick="viewAssessmentResults({{ assessment.id }})">
+                                    <a href="#" class="btn btn-sm btn-outline-primary"
+                                        onclick="viewAssessmentResults({{ assessment.id }})">
                                         <i class="fas fa-eye me-1"></i>View Results
                                     </a>
                                 </div>
@@ -176,7 +193,8 @@
                                             <span class="skill-level">{{ skill.level }}</span>
                                         </div>
                                         <div class="progress" style="height: 8px;">
-                                            <div class="progress-bar bg-primary" style="width: {{ skill.progress }}%"></div>
+                                            <div class="progress-bar bg-primary" style="width: {{ skill.progress }}%">
+                                            </div>
                                         </div>
                                     </div>
                                     {% endfor %}
@@ -192,7 +210,8 @@
                                             <span class="skill-level">{{ skill.level }}</span>
                                         </div>
                                         <div class="progress" style="height: 8px;">
-                                            <div class="progress-bar bg-success" style="width: {{ skill.progress }}%"></div>
+                                            <div class="progress-bar bg-success" style="width: {{ skill.progress }}%">
+                                            </div>
                                         </div>
                                     </div>
                                     {% endfor %}
@@ -288,241 +307,302 @@
 
 {% block extra_css %}
 <style>
-.profile-header {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    padding: 2rem;
-    border-radius: 15px;
-}
-
-.profile-avatar .avatar-placeholder {
-    width: 120px;
-    height: 120px;
-    background: #f8f9fa;
-    border: 3px solid var(--primary-color);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-}
-
-.profile-stats {
-    display: flex;
-    align-items: center;
-}
-
-.stat-item {
-    text-align: center;
-}
-
-.stat-number {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--primary-color);
-}
-
-.stat-label {
-    font-size: 0.9rem;
-    color: #6c757d;
-}
-
-.timeline-item {
-    border-left: 3px solid var(--primary-color);
-    padding-left: 1rem;
-    position: relative;
-}
-
-.timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -8px;
-    top: 0;
-    width: 13px;
-    height: 13px;
-    background: var(--primary-color);
-    border-radius: 50%;
-}
-
-.timeline-date {
-    font-size: 0.8rem;
-    margin-bottom: 0.5rem;
-}
-
-.skills-progress .skill-item {
-    margin-bottom: 1rem;
-}
-
-.skill-name {
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-.skill-level {
-    font-size: 0.8rem;
-    color: #6c757d;
-}
-
-.activity-feed .activity-item {
-    padding: 0.5rem 0;
-}
-
-.activity-icon {
-    width: 40px;
-    height: 40px;
-    background: #f8f9fa;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.activity-content p {
-    font-size: 0.9rem;
-    margin-bottom: 0.25rem;
-}
-
-@media (max-width: 768px) {
     .profile-header {
-        padding: 1.5rem;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 2rem;
+        border-radius: 15px;
+    }
+
+    .profile-avatar .avatar-placeholder {
+        width: 120px;
+        height: 120px;
+        background: #f8f9fa;
+        border: 3px solid var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
     }
 
     .profile-stats {
-        flex-direction: column;
-        align-items: flex-start;
+        display: flex;
+        align-items: center;
     }
 
     .stat-item {
-        margin-bottom: 1rem;
-        text-align: left;
+        text-align: center;
     }
-}
+
+    .stat-number {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary-color);
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .timeline-item {
+        border-left: 3px solid var(--primary-color);
+        padding-left: 1rem;
+        position: relative;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -8px;
+        top: 0;
+        width: 13px;
+        height: 13px;
+        background: var(--primary-color);
+        border-radius: 50%;
+    }
+
+    .timeline-date {
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .skills-progress .skill-item {
+        margin-bottom: 1rem;
+    }
+
+    .skill-name {
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .skill-level {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .activity-feed .activity-item {
+        padding: 0.5rem 0;
+    }
+
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .activity-content p {
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+    }
+
+    @media (max-width: 768px) {
+        .profile-header {
+            padding: 1.5rem;
+        }
+
+        .profile-stats {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .stat-item {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+    }
 </style>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    setupProfile();
-});
+    document.addEventListener('DOMContentLoaded', function () {
+        setupProfile();
+    });
 
-function setupProfile() {
-    setupProfileForm();
-    setupSettings();
-    setupAnimations();
-}
-
-function setupProfileForm() {
-    const form = document.getElementById('profileForm');
-    if (form) {
-        form.addEventListener('submit', handleProfileUpdate);
+    function setupProfile() {
+        setupProfileForm();
+        setupSettings();
+        setupAnimations();
     }
-}
 
-function handleProfileUpdate(event) {
-    event.preventDefault();
-
-    const submitButton = event.target.querySelector('button[type="submit"]');
-    const originalText = submitButton.innerHTML;
-
-    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Updating...';
-    submitButton.disabled = true;
-
-    // Simulate form submission
-    setTimeout(() => {
-        showNotification('Profile updated successfully!', 'success');
-        submitButton.innerHTML = originalText;
-        submitButton.disabled = false;
-    }, 2000);
-}
-
-function setupSettings() {
-    // Handle privacy settings changes
-    document.getElementById('profileVisibility')?.addEventListener('change', function() {
-        updatePrivacySetting('profile_visibility', this.checked);
-    });
-
-    document.getElementById('assessmentSharing')?.addEventListener('change', function() {
-        updatePrivacySetting('assessment_sharing', this.checked);
-    });
-
-    document.getElementById('emailNotifications')?.addEventListener('change', function() {
-        updatePrivacySetting('email_notifications', this.checked);
-    });
-}
-
-function updatePrivacySetting(setting, value) {
-    // Simulate API call to update privacy settings
-    console.log(`Updating ${setting} to ${value}`);
-    showNotification('Privacy setting updated', 'info');
-}
-
-function setupAnimations() {
-    // Animate timeline items
-    const timelineItems = document.querySelectorAll('.timeline-item');
-    timelineItems.forEach((item, index) => {
-        setTimeout(() => {
-            item.style.opacity = '1';
-            item.style.transform = 'translateX(0)';
-        }, index * 100);
-    });
-
-    // Animate skill progress bars
-    const progressBars = document.querySelectorAll('.progress-bar');
-    progressBars.forEach((bar, index) => {
-        setTimeout(() => {
-            bar.style.width = bar.style.width;
-        }, index * 50);
-    });
-}
-
-function changeAvatar() {
-    // Implementation for changing avatar
-    alert('Avatar change feature coming soon!');
-}
-
-function viewAssessmentResults(assessmentId) {
-    // Implementation for viewing assessment results
-    alert(`Viewing results for assessment ${assessmentId}`);
-}
-
-function exportData() {
-    // Implementation for exporting user data
-    alert('Data export feature coming soon!');
-}
-
-function resetProfile() {
-    if (confirm('Are you sure you want to reset your profile? This action cannot be undone.')) {
-        // Implementation for resetting profile
-        alert('Profile reset feature coming soon!');
-    }
-}
-
-function deleteAccount() {
-    if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
-        if (confirm('This will permanently delete all your data. Are you absolutely sure?')) {
-            // Implementation for deleting account
-            alert('Account deletion feature coming soon!');
+    function setupProfileForm() {
+        const form = document.getElementById('profileForm');
+        if (form) {
+            form.addEventListener('submit', handleProfileUpdate);
         }
     }
-}
 
-function showNotification(message, type = 'info') {
-    const alertDiv = document.createElement('div');
-    alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'info'} alert-dismissible fade show position-fixed`;
-    alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
-    alertDiv.innerHTML = `
+    function handleProfileUpdate(event) {
+        event.preventDefault();
+
+        const submitButton = event.target.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Updating...';
+        submitButton.disabled = true;
+
+        // Simulate form submission
+        setTimeout(() => {
+            showNotification('Profile updated successfully!', 'success');
+            submitButton.innerHTML = originalText;
+            submitButton.disabled = false;
+        }, 2000);
+    }
+
+    function setupSettings() {
+        // Handle privacy settings changes
+        document.getElementById('profileVisibility')?.addEventListener('change', function () {
+            updatePrivacySetting('profile_visibility', this.checked);
+        });
+
+        document.getElementById('assessmentSharing')?.addEventListener('change', function () {
+            updatePrivacySetting('assessment_sharing', this.checked);
+        });
+
+        document.getElementById('emailNotifications')?.addEventListener('change', function () {
+            updatePrivacySetting('email_notifications', this.checked);
+        });
+    }
+
+    function updatePrivacySetting(setting, value) {
+        // Simulate API call to update privacy settings
+        console.log(`Updating ${setting} to ${value}`);
+        showNotification('Privacy setting updated', 'info');
+    }
+
+    function setupAnimations() {
+        // Animate timeline items
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach((item, index) => {
+            setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'translateX(0)';
+            }, index * 100);
+        });
+
+        // Animate skill progress bars
+        const progressBars = document.querySelectorAll('.progress-bar');
+        progressBars.forEach((bar, index) => {
+            setTimeout(() => {
+                bar.style.width = bar.style.width;
+            }, index * 50);
+        });
+    }
+
+    function changeAvatar() {
+        // Implementation for changing avatar
+        document.getElementById('avatarUpload').click();
+    }
+
+    function uploadAvatar(event) {
+        const file = event.target.files[0];
+        if (file) {
+            // Validate file type
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                showNotification('Invalid file type. Please select an image (JPEG, PNG, GIF, WebP).', 'error');
+                return;
+            }
+
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('File too large. Please select an image smaller than 5MB.', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('avatar', file);
+
+            // Show loading state
+            const uploadButton = document.querySelector('.profile-avatar button');
+            const originalText = uploadButton.innerHTML;
+            uploadButton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Uploading...';
+            uploadButton.disabled = true;
+
+            fetch('/profile/update-avatar', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Update the avatar in the UI
+                        const avatarPlaceholder = document.querySelector('.profile-avatar .avatar-placeholder');
+                        avatarPlaceholder.innerHTML = '';
+                        const img = document.createElement('img');
+                        img.src = data.avatar_url;
+                        img.alt = 'User Avatar';
+                        img.className = 'rounded-circle';
+                        img.style.width = '120px';
+                        img.style.height = '120px';
+                        img.style.objectFit = 'cover';
+                        avatarPlaceholder.appendChild(img);
+
+                        showNotification('Avatar updated successfully!', 'success');
+                    } else {
+                        throw new Error(data.error || 'Failed to update avatar');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error uploading avatar:', error);
+                    showNotification('Error uploading avatar: ' + error.message, 'error');
+                })
+                .finally(() => {
+                    // Restore button state
+                    uploadButton.innerHTML = originalText;
+                    uploadButton.disabled = false;
+                });
+        }
+    }
+
+    function viewAssessmentResults(assessmentId) {
+        // Implementation for viewing assessment results
+        alert(`Viewing results for assessment ${assessmentId}`);
+    }
+
+    function exportData() {
+        // Implementation for exporting user data
+        alert('Data export feature coming soon!');
+    }
+
+    function resetProfile() {
+        if (confirm('Are you sure you want to reset your profile? This action cannot be undone.')) {
+            // Implementation for resetting profile
+            alert('Profile reset feature coming soon!');
+        }
+    }
+
+    function deleteAccount() {
+        if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+            if (confirm('This will permanently delete all your data. Are you absolutely sure?')) {
+                // Implementation for deleting account
+                alert('Account deletion feature coming soon!');
+            }
+        }
+    }
+
+    function showNotification(message, type = 'info') {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'info'} alert-dismissible fade show position-fixed`;
+        alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        alertDiv.innerHTML = `
         ${message}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     `;
 
-    document.body.appendChild(alertDiv);
+        document.body.appendChild(alertDiv);
 
-    setTimeout(() => {
-        if (alertDiv.parentNode) {
-            alertDiv.remove();
-        }
-    }, 5000);
-}
+        setTimeout(() => {
+            if (alertDiv.parentNode) {
+                alertDiv.remove();
+            }
+        }, 5000);
+    }
 </script>
 {% endblock %}

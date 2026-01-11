@@ -22,6 +22,8 @@
 </head>
 
 <body>
+    <!-- Show Navigation Bar only if not on login or signup page -->
+    {% if request.endpoint != 'web.login' and request.endpoint != 'web.signup' %}
     <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
         <div class="container">
@@ -105,6 +107,7 @@
             </div>
         </div>
     </nav>
+    {% endif %}
 
     <!-- Main Content -->
     <main class="container-fluid py-4">

@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Career Path Advisor{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 10px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .welcome-card {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid #667eea;
+    }
+
+    .stats-card {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #667eea;
+    }
+
+    .stat-label {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .quick-actions {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .action-btn {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #495057;
+        transition: all 0.3s ease;
+        margin-bottom: 0.5rem;
+    }
+
+    .action-btn:hover {
+        background: #f8f9fa;
+        border-color: #667eea;
+        color: #495057;
+        transform: translateX(5px);
+    }
+
+    .action-btn i {
+        font-size: 1.2rem;
+        width: 30px;
+        margin-right: 1rem;
+        color: #667eea;
+    }
+
+    .recent-activity {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .activity-item {
+        padding: 1rem 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+    }
+
+    .activity-blue {
+        background: #e6f7ff;
+        color: #1890ff;
+    }
+
+    .activity-green {
+        background: #f6ffed;
+        color: #52c41a;
+    }
+
+    .activity-purple {
+        background: #f9f0ff;
+        color: #722ed1;
+    }
+
+    .progress-container {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .progress-title {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+    }
+
+    .progress-bar-custom {
+        height: 10px;
+        background: #e9ecef;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 5px;
+    }
+
+    .progress-50 {
+        width: 50%;
+        background: #1890ff;
+    }
+
+    .progress-70 {
+        width: 70%;
+        background: #52c41a;
+    }
+
+    .progress-30 {
+        width: 30%;
+        background: #faad14;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="dashboard-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-1">Welcome back, {{ user.first_name or user.username }}! 👋</h1>
+                <p class="mb-0">Continue your career journey and unlock new opportunities</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="d-flex justify-content-md-end align-items-center gap-2">
+                    <span class="badge bg-light text-dark">
+                        <i class="fas fa-user me-1"></i>Member since {{ user.created_at.strftime('%B %Y') if
+                        user.created_at else 'Today' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stat-number">{{ assessment_count or 0 }}</div>
+                <div class="stat-label">Assessments Completed</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stat-number">{{ career_count or 5 }}</div>
+                <div class="stat-label">Career Matches</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stat-number">{{ resource_count or 8 }}</div>
+                <div class="stat-label">Learning Resources</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stat-number">{{ 3 }}</div>
+                <div class="stat-label">Skills Identified</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="quick-actions mb-4">
+                <h4 class="mb-4"><i class="fas fa-bolt me-2"></i>Quick Actions</h4>
+                <a href="{{ url_for('web.assessment') }}" class="action-btn">
+                    <i class="fas fa-clipboard-check"></i>
+                    <div>
+                        <strong>Take Career Assessment</strong>
+                        <small class="text-muted">Complete your career profile</small>
+                    </div>
+                </a>
+                <a href="{{ url_for('web.careers') }}" class="action-btn">
+                    <i class="fas fa-briefcase"></i>
+                    <div>
+                        <strong>Browse Careers</strong>
+                        <small class="text-muted">Explore career options</small>
+                    </div>
+                </a>
+                <a href="{{ url_for('web.resources') }}" class="action-btn">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <strong>Learning Resources</strong>
+                        <small class="text-muted">Access skill-building materials</small>
+                    </div>
+                </a>
+                <a href="{{ url_for('web.profile') }}" class="action-btn">
+                    <i class="fas fa-user"></i>
+                    <div>
+                        <strong>Update Profile</strong>
+                        <small class="text-muted">Review your career profile</small>
+                    </div>
+                </a>
+            </div>
+
+            <div class="recent-activity">
+                <h4 class="mb-4"><i class="fas fa-history me-2"></i>Recent Activity</h4>
+                <div class="activity-item">
+                    <div class="d-flex align-items-center">
+                        <div class="activity-icon activity-blue">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <strong>Completed Career Assessment</strong>
+                            <p class="mb-0 text-muted small">Updated your career interests and skills</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="d-flex align-items-center">
+                        <div class="activity-icon activity-green">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <strong>New Career Match</strong>
+                            <p class="mb-0 text-muted small">Found 3 new career recommendations for you</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="d-flex align-items-center">
+                        <div class="activity-icon activity-purple">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div>
+                            <strong>Resource Added</strong>
+                            <p class="mb-0 text-muted small">Added Python course to your learning plan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="welcome-card mb-4">
+                <h5 class="mb-3"><i class="fas fa-chart-line me-2"></i>Your Progress</h5>
+                <div class="progress-container">
+                    <div class="progress-title">
+                        <span>Profile Completion</span>
+                        <span>50%</span>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill progress-50"></div>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-title">
+                        <span>Skills Assessed</span>
+                        <span>70%</span>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill progress-70"></div>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-title">
+                        <span>Goals Set</span>
+                        <span>30%</span>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill progress-30"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-card">
+                <h5 class="mb-3"><i class="fas fa-lightbulb me-2"></i>Career Tip of the Day</h5>
+                <div class="alert alert-info">
+                    <i class="fas fa-bullhorn me-2"></i>
+                    <strong>Did you know?</strong> Networking is crucial for career advancement. Consider joining
+                    professional communities in your field of interest.
+                </div>
+                <div class="alert alert-success">
+                    <i class="fas fa-award me-2"></i>
+                    <strong>Great job!</strong> You've completed {{ assessment_count or 0 }} career assessments. Keep
+                    exploring to discover more opportunities.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

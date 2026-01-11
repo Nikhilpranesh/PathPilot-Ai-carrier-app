@@ -49,7 +49,27 @@ def test_landing():
 def dashboard():
     """User dashboard - requires login."""
     user = auth_manager.get_current_user()
-    return render_template('index.html', user=user)
+
+    # Mock data for dashboard - in a real app, this would come from database
+    assessments = [
+        {'date': '2024-01-15', 'type': 'Career Interest', 'result': 'Data Science'}
+    ]
+    technical_skills = ['Python', 'SQL', 'Machine Learning']
+    soft_skills = ['Communication', 'Leadership', 'Problem Solving']
+    recent_activities = [
+        {'action': 'Completed Assessment', 'date': '2 days ago'},
+        {'action': 'Viewed Career', 'date': '1 week ago'}
+    ]
+
+    return render_template('dashboard.html',
+                         user=user,
+                         assessments=assessments,
+                         technical_skills=technical_skills,
+                         soft_skills=soft_skills,
+                         recent_activities=recent_activities,
+                         assessment_count=len(assessments),
+                         career_count=5,
+                         resource_count=8)
 
 @web_bp.route('/assessment', methods=['GET', 'POST'])
 def assessment():
@@ -321,18 +341,13 @@ def trends():
     return render_template('trends.html', popular_careers=popular_careers)
 
 @web_bp.route('/profile')
+@login_required
 def profile():
     """User profile page."""
     from datetime import datetime
 
-    # Mock user data - in real app, fetch from database
-    user = {
-        'username': 'john_doe',
-        'email': 'john.doe@example.com',
-        'academic_background': 'Computer Science Bachelor\'s Degree',
-        'experience_level': 'intermediate',
-        'interests': ['python', 'machine learning', 'data science']
-    }
+    # Get current user
+    user = auth_manager.get_current_user()
 
     # Mock assessment history
     assessments = [
@@ -380,6 +395,47 @@ def profile():
                          assessment_count=len(assessments),
                          career_count=3,
                          resource_count=5)
+
+
+@web_bp.route('/profile/update-avatar', methods=['POST'])
+@login_required
+def update_avatar():
+    """Update user avatar."""
+    try:
+        if 'avatar' not in request.files:
+            return jsonify({'error': 'No avatar file provided'}), 400
+
+        file = request.files['avatar']
+
+        if file.filename == '':
+            return jsonify({'error': 'No file selected'}), 400
+
+        # Validate file type
+        allowed_extensions = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
+        if '.' not in file.filename or \
+           file.filename.rsplit('.', 1)[1].lower() not in allowed_extensions:
+            return jsonify({'error': 'Invalid file type. Allowed: png, jpg, jpeg, gif, webp'}), 400
+
+        # Read file and convert to base64 for storage
+        import base64
+        file_data = file.read()
+        encoded_string = base64.b64encode(file_data).decode('utf-8')
+        avatar_url = f'data:image/{file.filename.rsplit(".", 1)[1]};base64,{encoded_string}'
+
+        # Update user's avatar in the user store
+        user = auth_manager.get_current_user()
+        user['avatar'] = avatar_url
+
+        # Update the user in user_store (in a real app, this would be saved to database)
+        # Since we store users by username and email, we need to update both references
+        user_store.users[user['username']] = user
+        user_store.users[user['email']] = user
+
+        return jsonify({'success': True, 'avatar_url': avatar_url})
+
+    except Exception as e:
+        current_app.logger.error(f"Error updating avatar: {e}")
+        return jsonify({'error': 'Failed to update avatar'}), 500
 
 @web_bp.route('/login', methods=['GET', 'POST'])
 def login():
