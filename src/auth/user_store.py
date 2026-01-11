@@ -32,7 +32,9 @@ class UserStore:
     
     def create_user(self, username: str, email: str, password_hash: str, 
                    first_name: str = '', last_name: str = '', 
-                   academic_background: str = '') -> Dict[str, Any]:
+                   academic_background: str = '',
+                   oauth_provider: str = None,
+                   oauth_provider_id: str = None) -> Dict[str, Any]:
         """Create a new user."""
         user_id = str(uuid.uuid4())
         user = {
@@ -42,7 +44,9 @@ class UserStore:
             'password_hash': password_hash,
             'first_name': first_name,
             'last_name': last_name,
-            'academic_background': academic_background
+            'academic_background': academic_background,
+            'oauth_provider': oauth_provider,
+            'oauth_provider_id': oauth_provider_id
         }
         
         # Store by both username and email for easy lookup

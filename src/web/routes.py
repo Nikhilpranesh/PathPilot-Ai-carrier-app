@@ -16,6 +16,7 @@ from ..core.resources import resource_manager
 from ..core.job_trends.service import job_trends_service
 from ..auth.auth_manager import auth_manager, login_required
 from ..auth.user_store import user_store
+from ..auth.oauth_handler import oauth_handler
 
 # Create blueprint
 web_bp = Blueprint('web', __name__)
@@ -25,9 +26,28 @@ career_recommender = CareerRecommender()
 simple_recommender = SimpleCareerRecommender()  # Fallback recommender
 
 @web_bp.route('/')
-@login_required
 def index():
-    """Home page with career assessment form - requires login."""
+    """Landing page - public access."""
+    current_app.logger.info("Accessing root route - index()")
+    current_app.logger.info(f"is_logged_in: {auth_manager.is_logged_in()}")
+    # If user is already logged in, redirect to dashboard
+    if auth_manager.is_logged_in():
+        current_app.logger.info("User is logged in, redirecting to dashboard")
+        return redirect(url_for('web.dashboard'))
+    current_app.logger.info("Rendering landing page")
+    return render_template('landing.html')
+
+# Test route to verify landing page works
+@web_bp.route('/test-landing')
+def test_landing():
+    """Test route to verify landing page works."""
+    current_app.logger.info("Accessing test-landing route")
+    return render_template('landing.html')
+
+@web_bp.route('/dashboard')
+@login_required
+def dashboard():
+    """User dashboard - requires login."""
     user = auth_manager.get_current_user()
     return render_template('index.html', user=user)
 
@@ -304,7 +324,7 @@ def trends():
 def profile():
     """User profile page."""
     from datetime import datetime
-    
+
     # Mock user data - in real app, fetch from database
     user = {
         'username': 'john_doe',
@@ -475,3 +495,140 @@ def test_recommendations():
     except Exception as e:
         current_app.logger.error(f"Error in test recommendations: {e}", exc_info=True)
         return f"Error: {str(e)}", 500
+
+# OAuth Routes
+@web_bp.route('/auth/google')
+def google_login():
+    """Initiate Google OAuth login."""
+    if not oauth_handler.is_google_configured():
+        flash('Google login is not configured. Please contact the administrator.', 'error')
+        return redirect(url_for('web.login'))
+
+    redirect_uri = url_for('web.google_callback', _external=True)
+    return oauth_handler.get_google_authorize_url(redirect_uri)
+
+@web_bp.route('/auth/google/callback')
+def google_callback():
+    """Handle Google OAuth callback."""
+    try:
+        if not oauth_handler.is_google_configured():
+            flash('Google login is not configured.', 'error')
+            return redirect(url_for('web.login'))
+
+        # Get token
+        token = oauth_handler.get_google_token()
+        if not token:
+            flash('Failed to authenticate with Google.', 'error')
+            return redirect(url_for('web.login'))
+
+        # Get user info
+        user_info = oauth_handler.get_google_user_info(token)
+        if not user_info:
+            flash('Failed to get user information from Google.', 'error')
+            return redirect(url_for('web.login'))
+
+        # Check if user exists
+        email = user_info['email']
+        user = user_store.get_user_by_email(email)
+
+        if not user:
+            # Create new user
+            username = email.split('@')[0]  # Use email prefix as username
+            # Make username unique if it exists
+            base_username = username
+            counter = 1
+            while user_store.user_exists(username=username):
+                username = f"{base_username}{counter}"
+                counter += 1
+
+            user = user_store.create_user(
+                username=username,
+                email=email,
+                password_hash='',  # No password for OAuth users
+                first_name=user_info.get('first_name', ''),
+                last_name=user_info.get('last_name', ''),
+                oauth_provider='google',
+                oauth_provider_id=user_info.get('provider_user_id')
+            )
+            flash(f'Welcome, {user_info.get("first_name", "User")}! Your account has been created.', 'success')
+        else:
+            flash(f'Welcome back, {user.get("first_name", "User")}!', 'success')
+
+        # Login user
+        auth_manager.login_user(user)
+        return redirect(url_for('web.index'))
+
+    except Exception as e:
+        current_app.logger.error(f"Error in Google OAuth callback: {e}", exc_info=True)
+        flash('An error occurred during Google login. Please try again.', 'error')
+        return redirect(url_for('web.login'))
+
+@web_bp.route('/auth/github')
+def github_login():
+    """Initiate GitHub OAuth login."""
+    if not oauth_handler.is_github_configured():
+        flash('GitHub login is not configured. Please contact the administrator.', 'error')
+        return redirect(url_for('web.login'))
+
+    redirect_uri = url_for('web.github_callback', _external=True)
+    return oauth_handler.get_github_authorize_url(redirect_uri)
+
+@web_bp.route('/auth/github/callback')
+def github_callback():
+    """Handle GitHub OAuth callback."""
+    try:
+        if not oauth_handler.is_github_configured():
+            flash('GitHub login is not configured.', 'error')
+            return redirect(url_for('web.login'))
+
+        # Get token
+        token = oauth_handler.get_github_token()
+        if not token:
+            flash('Failed to authenticate with GitHub.', 'error')
+            return redirect(url_for('web.login'))
+
+        # Get user info
+        user_info = oauth_handler.get_github_user_info(token)
+        if not user_info:
+            flash('Failed to get user information from GitHub.', 'error')
+            return redirect(url_for('web.login'))
+
+        # Check if user exists
+        email = user_info['email']
+        if not email:
+            flash('GitHub account does not have a public email. Please add one and try again.', 'error')
+            return redirect(url_for('web.login'))
+
+        user = user_store.get_user_by_email(email)
+
+        if not user:
+            # Create new user
+            username = user_info.get('username', email.split('@')[0])
+            # Make username unique if it exists
+            base_username = username
+            counter = 1
+            while user_store.user_exists(username=username):
+                username = f"{base_username}{counter}"
+                counter += 1
+
+            user = user_store.create_user(
+                username=username,
+                email=email,
+                password_hash='',  # No password for OAuth users
+                first_name=user_info.get('first_name', ''),
+                last_name=user_info.get('last_name', ''),
+                oauth_provider='github',
+                oauth_provider_id=user_info.get('provider_user_id')
+            )
+            flash(f'Welcome, {user_info.get("first_name") or username}! Your account has been created.', 'success')
+        else:
+            flash(f'Welcome back, {user.get("first_name") or user.get("username")}!', 'success')
+
+        # Login user
+        auth_manager.login_user(user)
+        return redirect(url_for('web.index'))
+
+    except Exception as e:
+        current_app.logger.error(f"Error in GitHub OAuth callback: {e}", exc_info=True)
+        flash('An error occurred during GitHub login. Please try again.', 'error')
+        return redirect(url_for('web.login'))

@@ -14,6 +14,7 @@ from .models.mongodb import init_mongodb, get_collection
 from .core.vectorizers import career_vectorizer
 from .api.routes import api_bp
 from .web.routes import web_bp
+from .auth.oauth_handler import oauth_handler
 
 
 def create_app(config_class=Config):
@@ -42,6 +43,9 @@ def create_app(config_class=Config):
 
     # Initialize database
     init_mongodb(app)
+
+    # Initialize OAuth handler
+    oauth_handler.init_app(app)
 
     # Initialize vectorizer with career data
     init_vectorizer_with_data(app)
