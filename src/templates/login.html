@@ -8,35 +8,35 @@
         max-width: 450px;
         margin: 50px auto;
     }
-    
+
     .auth-card {
         border: none;
         border-radius: 15px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         overflow: hidden;
     }
-    
+
     .auth-header {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
         padding: 40px 30px;
         text-align: center;
     }
-    
+
     .auth-header i {
         font-size: 3rem;
         margin-bottom: 15px;
     }
-    
+
     .auth-body {
         padding: 40px 30px;
     }
-    
+
     .form-control:focus {
         border-color: #667eea;
         box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
     }
-    
+
     .btn-login {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         border: none;
@@ -44,37 +44,37 @@
         font-weight: 600;
         transition: transform 0.2s;
     }
-    
+
     .btn-login:hover {
         transform: translateY(-2px);
         box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
     }
-    
+
     .divider {
         display: flex;
         align-items: center;
         text-align: center;
         margin: 25px 0;
     }
-    
+
     .divider::before,
     .divider::after {
         content: '';
         flex: 1;
         border-bottom: 1px solid #dee2e6;
     }
-    
+
     .divider span {
         padding: 0 10px;
         color: #6c757d;
         font-size: 0.9rem;
     }
-    
+
     .social-login {
         display: flex;
         gap: 10px;
     }
-    
+
     .btn-social {
         flex: 1;
         padding: 10px;
@@ -83,12 +83,12 @@
         color: #495057;
         transition: all 0.3s;
     }
-    
+
     .btn-social:hover {
         background: #f8f9fa;
         transform: translateY(-2px);
     }
-    
+
     .btn-social i {
         margin-right: 8px;
     }
@@ -103,32 +103,32 @@
             <h2 class="mb-0">Welcome Back!</h2>
             <p class="mb-0 mt-2">Sign in to continue your career journey</p>
         </div>
-        
+
         <!-- Demo Credentials Alert -->
         <div class="alert alert-info m-3" role="alert">
             <h6 class="alert-heading"><i class="fas fa-info-circle me-2"></i>Demo Account</h6>
             <p class="mb-0"><strong>Email:</strong> demo@example.com</p>
             <p class="mb-0"><strong>Password:</strong> demo123</p>
         </div>
-        
+
         <div class="auth-body">
             <form method="POST" action="{{ url_for('web.login') }}">
                 <div class="mb-3">
                     <label for="email" class="form-label">
                         <i class="fas fa-envelope me-2"></i>Email Address
                     </label>
-                    <input type="email" class="form-control" id="email" name="email" 
-                           placeholder="Enter your email" required>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email"
+                        required>
                 </div>
-                
+
                 <div class="mb-3">
                     <label for="password" class="form-label">
                         <i class="fas fa-lock me-2"></i>Password
                     </label>
-                    <input type="password" class="form-control" id="password" name="password" 
-                           placeholder="Enter your password" required>
+                    <input type="password" class="form-control" id="password" name="password"
+                        placeholder="Enter your password" required>
                 </div>
-                
+
                 <div class="mb-3 form-check">
                     <input type="checkbox" class="form-check-input" id="remember" name="remember">
                     <label class="form-check-label" for="remember">
@@ -136,28 +136,25 @@
                     </label>
                     <a href="#" class="float-end text-decoration-none">Forgot Password?</a>
                 </div>
-                
+
                 <button type="submit" class="btn btn-primary btn-login w-100">
                     <i class="fas fa-sign-in-alt me-2"></i>Sign In
                 </button>
             </form>
-            
+
             <div class="divider">
                 <span>OR</span>
             </div>
-            
+
             <div class="social-login">
-                <a href="{{ url_for('web.google_login') }}" class="btn btn-social">
+                <a href="{{ url_for('web.google_login') }}" class="btn btn-social mx-auto" style="max-width: 200px;">
                     <i class="fab fa-google" style="color: #DB4437;"></i>Google
                 </a>
-                <a href="{{ url_for('web.github_login') }}" class="btn btn-social">
-                    <i class="fab fa-github" style="color: #333;"></i>GitHub
-                </a>
             </div>
-            
+
             <div class="text-center mt-4">
                 <p class="text-muted">
-                    Don't have an account? 
+                    Don't have an account?
                     <a href="{{ url_for('web.signup') }}" class="text-decoration-none fw-bold">Sign Up</a>
                 </p>
             </div>
