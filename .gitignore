@@ -143,7 +143,6 @@ Thumbs.db
 *.db
 *.sqlite
 vectors/
-models/
 data/processed/
 logs/
 .env.local
