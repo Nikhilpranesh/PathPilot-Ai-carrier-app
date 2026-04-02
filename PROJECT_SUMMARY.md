@@ -1,4 +1,4 @@
-# PathPilot - Career Guidance Platform
+.# PathPilot - Career Guidance Platform
 
 ## Project Overview
 

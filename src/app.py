@@ -106,16 +106,16 @@ def init_vectorizer_with_data(app):
 def register_template_filters(app):
     """Register custom Jinja2 template filters."""
     from datetime import datetime
-    
+
     def datetimeformat(value, format='%B %d, %Y'):
         """Format a datetime object or string to a formatted string."""
         if value is None:
             return ''
-        
+
         # If it's already a datetime object, format it
         if isinstance(value, datetime):
             return value.strftime(format)
-        
+
         # If it's a string, try to parse it first
         if isinstance(value, str):
             try:
@@ -130,9 +130,9 @@ def register_template_filters(app):
                 except (ValueError, AttributeError):
                     # If parsing fails, return the original string
                     return value
-        
+
         return str(value)
-    
+
     # Register the filter
     app.jinja_env.filters['datetimeformat'] = datetimeformat
 
@@ -140,24 +140,24 @@ def register_template_filters(app):
 def register_context_processors(app):
     """Register context processors to make variables available to all templates."""
     from .auth.auth_manager import auth_manager
-    
+
     @app.context_processor
     def inject_current_user():
         """Make current_user available to all templates."""
         user_data = auth_manager.get_current_user()
-        
+
         # Create a user object with is_authenticated property
         class CurrentUser:
             def __init__(self, user_data):
                 self._data = user_data or {}
                 self.is_authenticated = user_data is not None
-            
+
             def __getattr__(self, name):
                 return self._data.get(name, '')
-            
+
             def __bool__(self):
                 return self.is_authenticated
-        
+
         return {'current_user': CurrentUser(user_data)}
 
 

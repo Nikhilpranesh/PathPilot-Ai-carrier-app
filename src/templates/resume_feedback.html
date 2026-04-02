@@ -1,0 +1,395 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Feedback - PathPilot{% endblock %}
+
+{% block extra_css %}
+<style>
+    .resume-upload-area {
+        border: 2px dashed #dee2e6;
+        border-radius: 10px;
+        padding: 40px;
+        text-align: center;
+        background-color: #f8f9fa;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .resume-upload-area:hover {
+        border-color: #667eea;
+        background-color: #f0f4ff;
+    }
+
+    .resume-upload-area.dragover {
+        border-color: #667eea;
+        background-color: #e6f0ff;
+        transform: scale(1.02);
+    }
+
+    .upload-icon {
+        font-size: 3rem;
+        color: #6c757d;
+        margin-bottom: 15px;
+    }
+
+    .feedback-card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+    }
+
+    .score-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+        font-weight: bold;
+        color: white;
+    }
+
+    .score-90-100 {
+        background: linear-gradient(135deg, #28a745, #20c997);
+    }
+
+    .score-70-89 {
+        background: linear-gradient(135deg, #ffc107, #fd7e14);
+    }
+
+    .score-0-69 {
+        background: linear-gradient(135deg, #dc3545, #e03131);
+    }
+
+    .feedback-section {
+        margin-bottom: 30px;
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f8f9fa;
+    }
+
+    .feedback-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #495057;
+        display: flex;
+        align-items: center;
+    }
+
+    .feedback-title i {
+        margin-right: 10px;
+        font-size: 1.5rem;
+    }
+
+    .feedback-list {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    .feedback-list li {
+        padding: 10px 0;
+        border-bottom: 1px solid #e9ecef;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .feedback-list li:last-child {
+        border-bottom: none;
+    }
+
+    .feedback-list li i {
+        margin-right: 10px;
+        margin-top: 5px;
+        font-size: 1.1rem;
+    }
+
+    .strength-item i {
+        color: #28a745;
+    }
+
+    .weakness-item i {
+        color: #dc3545;
+    }
+
+    .keyword-item i {
+        color: #6f42c1;
+    }
+
+    .suggestion-item i {
+        color: #fd7e14;
+    }
+
+    .resume-preview {
+        background-color: white;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 20px;
+        max-height: 300px;
+        overflow-y: auto;
+        font-family: monospace;
+        white-space: pre-wrap;
+        background-color: #f8f9fa;
+    }
+
+    .results-container {
+        display: none;
+    }
+
+    .progress-bar {
+        height: 10px;
+        border-radius: 5px;
+        overflow: hidden;
+        margin: 10px 0;
+        background-color: #e9ecef;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        transition: width 0.3s ease;
+    }
+
+    .ats-score-bar {
+        background: linear-gradient(90deg, #28a745, #ffc107);
+    }
+
+    .brand-score-bar {
+        background: linear-gradient(90deg, #6f42c1, #e83e8c);
+    }
+
+    .action-buttons {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .btn-outline-primary {
+        border-color: #667eea;
+        color: #667eea;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: #667eea;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="text-center mb-4">
+                <i class="fas fa-file-alt me-2"></i>Resume Feedback & Assessment
+            </h1>
+            <p class="text-center text-muted mb-5">
+                Upload your resume to receive professional feedback and optimization suggestions
+            </p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mx-auto">
+            <form method="POST" action="{{ url_for('web.resume_feedback') }}" enctype="multipart/form-data">
+                <div class="resume-upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h4>Upload Your Resume</h4>
+                    <p class="text-muted">Supported formats: PDF, DOC, DOCX</p>
+                    <input type="file" id="resumeFile" name="resume" accept=".pdf,.doc,.docx" style="display: none;">
+                    <button type="button" class="btn btn-primary mt-3"
+                        onclick="document.getElementById('resumeFile').click()">
+                        <i class="fas fa-folder-open me-2"></i>Select File
+                    </button>
+                    <p class="text-muted mt-2">or drag and drop your file here</p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success btn-lg" id="analyzeBtn" disabled>
+                        <i class="fas fa-search me-2"></i>Analyze Resume
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if feedback %}
+    <div class="row mt-5 results-container" style="display: block;">
+        <div class="col-12">
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle me-2"></i>Your resume has been analyzed successfully!
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card feedback-card text-center">
+                <div class="card-body">
+                    <div
+                        class="score-circle score-{% if feedback.score >= 90 %}90-100{% elif feedback.score >= 70 %}70-89{% else %}0-69{% endif %}">
+                        {{ feedback.score }}
+                    </div>
+                    <h5 class="card-title">Overall Score</h5>
+                    <p class="card-text text-muted">Out of 100 points</p>
+
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill ats-score-bar" style="width: {{ feedback.ats_score }}%"></div>
+                    </div>
+                    <p class="mb-0"><strong>ATS Compatibility:</strong> {{ feedback.ats_score }}%</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="feedback-section">
+                <h4 class="feedback-title">
+                    <i class="fas fa-thumbs-up text-success"></i>Strengths
+                </h4>
+                <ul class="feedback-list">
+                    {% for strength in feedback.strengths %}
+                    <li class="strength-item">
+                        <i class="fas fa-check-circle"></i>{{ strength }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="feedback-section">
+                <h4 class="feedback-title">
+                    <i class="fas fa-exclamation-triangle text-warning"></i>Areas for Improvement
+                </h4>
+                <ul class="feedback-list">
+                    {% for weakness in feedback.weaknesses %}
+                    <li class="weakness-item">
+                        <i class="fas fa-times-circle"></i>{{ weakness }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="feedback-section">
+                <h4 class="feedback-title">
+                    <i class="fas fa-lightbulb text-info"></i>Suggested Improvements
+                </h4>
+                <ul class="feedback-list">
+                    {% for suggestion in feedback.rewrite_suggestions %}
+                    <li class="suggestion-item">
+                        <i class="fas fa-bolt"></i>{{ suggestion }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="feedback-section">
+                <h4 class="feedback-title">
+                    <i class="fas fa-key text-purple"></i>Missing Keywords
+                </h4>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for keyword in feedback.missing_keywords %}
+                    <span class="badge bg-light text-dark">{{ keyword }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if feedback.personal_brand %}
+        <div class="col-lg-6">
+            <div class="card feedback-card text-center">
+                <div class="card-body">
+                    <div
+                        class="score-circle score-{% if feedback.personal_brand.brand_score >= 90 %}90-100{% elif feedback.personal_brand.brand_score >= 70 %}70-89{% else %}0-69{% endif %}">
+                        {{ feedback.personal_brand.brand_score }}
+                    </div>
+                    <h5 class="card-title">Personal Brand Score</h5>
+                    <p class="card-text text-muted">Strength of your professional identity</p>
+
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill brand-score-bar"
+                            style="width: {{ feedback.personal_brand.brand_score }}%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="feedback-section">
+                <h4 class="feedback-title">
+                    <i class="fas fa-user-tag text-primary"></i>Personal Brand Feedback
+                </h4>
+                <ul class="feedback-list">
+                    <li><strong>Uniqueness:</strong> {{ feedback.personal_brand.uniqueness }}</li>
+                    <li><strong>Personality:</strong> {{ feedback.personal_brand.personality }}</li>
+                    <li><strong>Leadership:</strong> {{ feedback.personal_brand.leadership }}</li>
+                    <li><strong>Soft Skills:</strong> {{ feedback.personal_brand.soft_skills }}</li>
+                    <li><strong>Consistency:</strong> {{ feedback.personal_brand.consistency }}</li>
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="action-buttons">
+            <a href="{{ url_for('web.resume_feedback') }}" class="btn btn-outline-primary">
+                <i class="fas fa-redo me-2"></i>Analyze Another Resume
+            </a>
+            <a href="{{ url_for('web.dashboard') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-home me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const uploadArea = document.getElementById('uploadArea');
+        const resumeFileInput = document.getElementById('resumeFile');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+
+        // Update button when file is selected
+        resumeFileInput.addEventListener('change', function () {
+            if (this.files.length > 0) {
+                document.querySelector('button[type="submit"]').disabled = false;
+            }
+        });
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', function (e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', function (e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+
+            if (e.dataTransfer.files.length) {
+                resumeFileInput.files = e.dataTransfer.files;
+                // Trigger change event to enable analyze button
+                const event = new Event('change', { bubbles: true });
+                resumeFileInput.dispatchEvent(event);
+            }
+        });
+
+        // Enable analyze button when file is selected
+        resumeFileInput.addEventListener('change', function () {
+            analyzeBtn.disabled = this.files.length === 0;
+        });
+    });
+</script>
+{% endblock %}

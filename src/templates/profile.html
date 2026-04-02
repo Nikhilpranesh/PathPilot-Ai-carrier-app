@@ -286,9 +286,6 @@
                             </div>
                             <div class="col-md-6">
                                 <h6 class="text-primary mb-3">Data Management</h6>
-                                <button class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="exportData()">
-                                    <i class="fas fa-download me-1"></i>Export Data
-                                </button>
                                 <button class="btn btn-outline-warning btn-sm me-2 mb-2" onclick="resetProfile()">
                                     <i class="fas fa-undo me-1"></i>Reset Profile
                                 </button>
@@ -566,23 +563,76 @@
         alert(`Viewing results for assessment ${assessmentId}`);
     }
 
-    function exportData() {
-        // Implementation for exporting user data
-        alert('Data export feature coming soon!');
-    }
-
     function resetProfile() {
-        if (confirm('Are you sure you want to reset your profile? This action cannot be undone.')) {
-            // Implementation for resetting profile
-            alert('Profile reset feature coming soon!');
+        if (confirm('Are you sure you want to reset your profile? This will clear all your data except your account credentials. This action cannot be undone.')) {
+            const resetButton = event.target;
+            const originalText = resetButton.innerHTML;
+            resetButton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Resetting...';
+            resetButton.disabled = true;
+
+            fetch('/profile/reset', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification('Profile reset successfully! Refreshing the page...', 'success');
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 2000);
+                    } else {
+                        throw new Error(data.error || 'Failed to reset profile');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error resetting profile:', error);
+                    showNotification('Error resetting profile: ' + error.message, 'error');
+                })
+                .finally(() => {
+                    resetButton.innerHTML = originalText;
+                    resetButton.disabled = false;
+                });
         }
     }
 
     function deleteAccount() {
         if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
-            if (confirm('This will permanently delete all your data. Are you absolutely sure?')) {
-                // Implementation for deleting account
-                alert('Account deletion feature coming soon!');
+            if (confirm('This will permanently delete all your data including your profile, assessments, and recommendations. Are you absolutely sure?')) {
+                if (confirm('Final confirmation: Type "DELETE" to confirm account deletion')) {
+                    const deleteButton = event.target;
+                    const originalText = deleteButton.innerHTML;
+                    deleteButton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Deleting...';
+                    deleteButton.disabled = true;
+
+                    fetch('/profile/delete', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                showNotification('Account deleted successfully. Redirecting to home...', 'success');
+                                setTimeout(() => {
+                                    window.location.href = '/';
+                                }, 2000);
+                            } else {
+                                throw new Error(data.error || 'Failed to delete account');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error deleting account:', error);
+                            showNotification('Error deleting account: ' + error.message, 'error');
+                        })
+                        .finally(() => {
+                            deleteButton.innerHTML = originalText;
+                            deleteButton.disabled = false;
+                        });
+                }
             }
         }
     }

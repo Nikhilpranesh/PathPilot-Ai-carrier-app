@@ -10,17 +10,17 @@ from typing import Optional, Dict, Any
 
 class AuthManager:
     """Manage user authentication and sessions."""
-    
+
     @staticmethod
     def hash_password(password: str) -> str:
         """Hash a password using bcrypt."""
         return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
-    
+
     @staticmethod
     def verify_password(password: str, hashed: str) -> bool:
         """Verify a password against its hash."""
         return bcrypt.checkpw(password.encode('utf-8'), hashed.encode('utf-8'))
-    
+
     @staticmethod
     def login_user(user_data: Dict[str, Any]):
         """Log in a user by storing their data in session."""
@@ -32,23 +32,23 @@ class AuthManager:
         session['academic_background'] = user_data.get('academic_background', '')
         session['logged_in'] = True
         session['login_time'] = datetime.now().isoformat()
-    
+
     @staticmethod
     def logout_user():
         """Log out the current user."""
         session.clear()
-    
+
     @staticmethod
     def is_logged_in() -> bool:
         """Check if a user is logged in."""
         return session.get('logged_in', False)
-    
+
     @staticmethod
     def get_current_user() -> Optional[Dict[str, Any]]:
         """Get the current logged-in user's data."""
         if not AuthManager.is_logged_in():
             return None
-        
+
         return {
             'id': session.get('user_id'),
             'username': session.get('username'),

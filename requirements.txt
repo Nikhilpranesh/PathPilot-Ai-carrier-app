@@ -48,3 +48,7 @@ black>=23.0.0
 flake8>=6.0.0
 mypy>=1.5.0
 pre-commit>=3.3.0
+
+# PDF and DOCX processing
+python-docx>=0.8.11
+pypdf>=3.0.0

@@ -7,6 +7,7 @@ This module defines the web UI routes for user interaction.
 from flask import Blueprint, render_template, request, jsonify, flash, redirect, url_for, current_app, session
 from typing import Dict, Any, List
 import logging
+from datetime import datetime
 
 from ..core.recommender import CareerRecommender, CareerRecommendation
 from ..core.simple_recommender import SimpleCareerRecommender
@@ -14,6 +15,7 @@ from ..core.simple_ml_recommender import simple_ml_recommender
 from ..core.ml_recommender import ml_recommender  # ML-based recommender
 from ..core.resources import resource_manager
 from ..core.job_trends.service import job_trends_service
+from ..core.resume_analyzer import resume_analyzer
 from ..auth.auth_manager import auth_manager, login_required
 from ..auth.user_store import user_store
 from ..auth.oauth_handler import oauth_handler
@@ -340,6 +342,56 @@ def trends():
 
     return render_template('trends.html', popular_careers=popular_careers)
 
+
+@web_bp.route('/resume-feedback', methods=['GET', 'POST'])
+@login_required
+def resume_feedback():
+    """Resume feedback and assessment page."""
+    user = auth_manager.get_current_user()
+
+    if request.method == 'POST':
+        try:
+            # Get uploaded resume file
+            if 'resume' not in request.files:
+                flash('No resume file provided.', 'error')
+                return render_template('resume_feedback.html', user=user)
+
+            resume_file = request.files['resume']
+
+            if resume_file.filename == '':
+                flash('No file selected.', 'error')
+                return render_template('resume_feedback.html', user=user)
+
+            # Validate file type
+            allowed_extensions = {'pdf', 'doc', 'docx'}
+            if '.' not in resume_file.filename or \
+               resume_file.filename.rsplit('.', 1)[1].lower() not in allowed_extensions:
+                flash('Invalid file type. Please upload a PDF, DOC, or DOCX file.', 'error')
+                return render_template('resume_feedback.html', user=user)
+
+            # Read file content
+            resume_content = resume_file.read()
+
+            # Process resume with LLM
+            try:
+                resume_text = resume_analyzer.extract_text_from_file(resume_content, resume_file.content_type)
+                feedback = resume_analyzer.analyze_resume(resume_text)
+            except Exception as e:
+                current_app.logger.error(f"Error processing resume: {e}")
+                flash('Error processing resume: ' + str(e), 'error')
+                return render_template('resume_feedback.html', user=user)
+
+            flash('Resume analyzed successfully!', 'success')
+            return render_template('resume_feedback.html', user=user, feedback=feedback)
+
+        except Exception as e:
+            current_app.logger.error(f"Error processing resume: {e}")
+            flash('An error occurred while processing your resume. Please try again.', 'error')
+            return render_template('resume_feedback.html', user=user)
+
+    return render_template('resume_feedback.html', user=user)
+
+
 @web_bp.route('/profile')
 @login_required
 def profile():
@@ -422,7 +474,8 @@ def update_avatar():
         encoded_string = base64.b64encode(file_data).decode('utf-8')
         avatar_url = f'data:image/{file.filename.rsplit(".", 1)[1]};base64,{encoded_string}'
 
-        # Update user's avatar in the user store
+        # Update user's avatar in the user store (in a real app, this would be saved to database)
+        # Since we store users by username and email, we need to update both references
         user = auth_manager.get_current_user()
         user['avatar'] = avatar_url
 
@@ -436,6 +489,73 @@ def update_avatar():
     except Exception as e:
         current_app.logger.error(f"Error updating avatar: {e}")
         return jsonify({'error': 'Failed to update avatar'}), 500
+
+
+@web_bp.route('/profile/reset', methods=['POST'])
+@login_required
+def reset_profile():
+    """Reset user profile data (keep account, clear data)."""
+    try:
+        user = auth_manager.get_current_user()
+
+        # Keep essential account info but reset profile data
+        reset_user = {
+            'id': user['id'],
+            'username': user['username'],
+            'email': user['email'],
+            'first_name': user.get('first_name', ''),
+            'last_name': user.get('last_name', ''),
+            'academic_background': '',
+            'experience_level': 'beginner',
+            'interests': [],
+            'avatar': '',
+            'assessments': [],
+            'career_recommendations': [],
+            'saved_resources': [],
+            'reset_date': datetime.now().isoformat()
+        }
+
+        # Preserve password_hash if it exists (for regular users)
+        if 'password_hash' in user:
+            reset_user['password_hash'] = user['password_hash']
+
+        # Preserve OAuth info if it exists (for OAuth users)
+        if 'oauth_provider' in user:
+            reset_user['oauth_provider'] = user['oauth_provider']
+        if 'oauth_provider_id' in user:
+            reset_user['oauth_provider_id'] = user['oauth_provider_id']
+
+        # Update user in store
+        user_store.users[user['username']] = reset_user
+        user_store.users[user['email']] = reset_user
+
+        return jsonify({'success': True, 'message': 'Profile reset successfully'})
+
+    except Exception as e:
+        current_app.logger.error(f"Error resetting profile: {e}")
+        return jsonify({'error': 'Failed to reset profile'}), 500
+@web_bp.route('/profile/delete', methods=['POST'])
+@login_required
+def delete_account():
+    """Delete user account and all data."""
+    try:
+        user = auth_manager.get_current_user()
+
+        # Remove user from store
+        if user['username'] in user_store.users:
+            del user_store.users[user['username']]
+        if user['email'] in user_store.users:
+            del user_store.users[user['email']]
+
+        # Clear session
+        session.clear()
+
+        return jsonify({'success': True, 'message': 'Account deleted successfully'})
+
+    except Exception as e:
+        current_app.logger.error(f"Error deleting account: {e}")
+        return jsonify({'error': 'Failed to delete account'}), 500
+
 
 @web_bp.route('/login', methods=['GET', 'POST'])
 def login():
